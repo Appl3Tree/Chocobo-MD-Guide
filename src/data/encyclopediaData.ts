@@ -6,7 +6,7 @@ export const SUPERBOSSES_DATA: SuperbossEntry[] = [
     name: 'Reaper (Mog Reaper)',
     locations: 'Spawns when staying too long on almost any dungeon floor',
     bpAndDrops: '1 BP (1 kill recruits!) · Highest raw-attack Buddy (160 Base Attack + 99% Equipment Bonus!)',
-    keyThreats: 'Acts TWICE per turn dealing 20% Max HP while ignoring Barrier and defenses, with an enormous HP pool!',
+    keyThreats: 'About 10,000 HP (reported; not confirmed). Acts twice per turn, dealing 20% of your max HP while ignoring Barrier and defenses.',
     provenStrategy: 'Bring Freelancer (Job Lv. 8) + Camilla! Lower Chocobo’s HP safely and use ??? (deals MaxHP − CurrentHP fixed damage) alongside Camilla’s 396-damage Chocobash plus Haste, Slow, or Stun items for a clean 1-kill recruit.',
   },
   {
@@ -22,7 +22,7 @@ export const SUPERBOSSES_DATA: SuperbossEntry[] = [
     name: '[[SPOILER:Dragon Superboss|Shinryu]]',
     spoilerAlias: 'Dragon Superboss (99F / 450F)',
     locations: 'Chocobo’s Memories 99F · Insatiable Hunger Endless 450F',
-    bpAndDrops: '5 BP (1–2 per kill) · [[SPOILER:Dragon Superboss|Shinryu]]’s Talons (+94/+99 cap, random Brand slots): 5% drop on 99F; rare drop on Endless 450F (not guaranteed!).',
+    bpAndDrops: '5 BP (1–2 per kill) · [[SPOILER:Dragon Superboss|Shinryu]]’s Talons (+94/+99 cap, random Brand slots): 5% drop on 99F; rare drop on Endless 450F (exact 450F rate not confirmed — not guaranteed!).',
     keyThreats: '20,000 HP (Normal) / 23,984 HP (Hard); opens with Protect, Shell, and Haste; charges a 10-tile Atomic Ray Fire beam in a straight line.',
     provenStrategy: 'Bookmark before fighting on Normal! Turn 1: throw Alexander Magicite to strip Protect, Shell, and Haste. Inflict Slow, keep Beastmaster Haste and Bravery active, step sideways out of Atomic Ray, and burst with Damaging Drinks + Camilla’s Chocobash.',
   },
@@ -31,8 +31,8 @@ export const SUPERBOSSES_DATA: SuperbossEntry[] = [
     name: '[[SPOILER:Weapon Superboss|Omega]]',
     spoilerAlias: 'Weapon Superboss (49F / 499F)',
     locations: 'Mystery Dungeon 49F (Lv. 1, no bookmark) · Insatiable Hunger Endless 499F',
-    bpAndDrops: '5 BP (1–2 per kill) · 499F EXCLUSIVE rare drop (not guaranteed!): [[SPOILER:14th Job|Alpha]] Talons (+94/+99 cap!) + [[SPOILER:Weapon Superboss|Omega]] Saddle',
-    keyThreats: 'Stun locks (Ribbon Collar does NOT block Stun!), Accelerator Haste, Erase buff wipes, burning floor tiles (49F), 6-tile Wave Cannon + Confuse, and massive defenses; immune to almost every status except Slow.',
+    bpAndDrops: '5 BP (1–2 per kill) · Rare 499F drops: [[SPOILER:14th Job|Alpha]] Talons (499F exclusive) and [[SPOILER:Weapon Superboss|Omega]] Saddle. Exact drop rates are not confirmed.',
+    keyThreats: 'Exact 499F HP is not confirmed. Watch for Stun (Ribbon Collar does not block it), Accelerator Haste, Erase buff wipes, burning floor tiles (49F), and 6-tile Wave Cannon with Confuse. Slow works even though most other status effects don’t.',
     provenStrategy: 'Endless 499F: Mandatory No-Stun Brand on your Saddle + Ribbon Collar. If farming on Normal, Bookmark before the fight and vary the turn count or finishing attack after reloading. Open with Alexander Magicite + Slow (re-Slow every Accelerator!), step sideways out of Wave Cannon, throw 7–8+ Damaging Drinks + Camilla’s Chocobash. Mystery Dungeon 49F (1,200 HP Normal / 1,439 HP Hard): save Polishing Creams for 40F–48F gear, hoard Slow/Haste/Angel’s Robes/Meteor Books, and use 2-Player Co-op decoy positioning if desired.',
   },
   {
