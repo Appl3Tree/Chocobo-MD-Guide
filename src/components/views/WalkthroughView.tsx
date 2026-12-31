@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ArcId, GuideMode } from '../../types/guide';
 import { ARC_META } from '../../data/guideMeta';
 import { OPTIONAL_MEMORIES_DATA, WALKTHROUGH_STOPS } from '../../data/walkthroughData';
@@ -33,26 +33,26 @@ export function WalkthroughView({
 }: WalkthroughViewProps) {
   const [memoriesExpanded, setMemoriesExpanded] = useState(false);
   const showMemories = arcFilter === 'memories' || memoriesExpanded;
+  const handledFocusSeqRef = useRef<number | null>(null);
 
   useEffect(() => {
-    if (!focusTarget) return;
+    if (!focusTarget || handledFocusSeqRef.current === focusTarget.seq) return;
+    if (focusTarget.id.startsWith('mem-') && !showMemories) {
+      setMemoriesExpanded(true);
+      return;
+    }
+    handledFocusSeqRef.current = focusTarget.seq;
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     const behavior: ScrollBehavior = prefersReduced ? 'auto' : 'smooth';
-    if (focusTarget.id.startsWith('mem-')) {
-      setMemoriesExpanded(true);
-      window.requestAnimationFrame(() => {
-        const el = document.getElementById(`memory-${focusTarget.id}`);
-        el?.scrollIntoView({ behavior, block: 'start' });
-        el?.focus({ preventScroll: true });
-      });
-      return;
-    }
-    const el = document.getElementById(`stop-${focusTarget.id}`);
+    const domId = focusTarget.id.startsWith('mem-')
+      ? `memory-${focusTarget.id}`
+      : `stop-${focusTarget.id}`;
+    const el = document.getElementById(domId);
     el?.scrollIntoView({ behavior, block: 'start' });
     el?.focus({ preventScroll: true });
-  }, [focusTarget]);
+  }, [focusTarget, showMemories]);
 
   const visibleStops = WALKTHROUGH_STOPS.filter((stop) => {
     if (focusTarget && stop.id === focusTarget.id) return true;
@@ -261,43 +261,45 @@ export function WalkthroughView({
           )}
         </div>
 
-        {showMemories && (
-          <div id="cmd-memories-grid" className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {OPTIONAL_MEMORIES_DATA.map((mem) => {
-              const done = Boolean(checked[mem.id]);
-              return (
-                <div
-                  key={mem.id}
-                  id={`memory-${mem.id}`}
-                  tabIndex={-1}
-                  className="scroll-mt-40 sm:scroll-mt-28 rounded-xl bg-[var(--surface-elevated)] p-3.5 flex items-start gap-3 text-xs outline-none"
-                >
-                  <button
-                    type="button"
-                    role="checkbox"
-                    aria-checked={done}
-                    aria-label={`Mark ${mem.name} complete`}
-                    onClick={() => onToggleItem(mem.id)}
-                    className={`mt-0.5 h-9 w-9 shrink-0 rounded-lg border flex items-center justify-center font-mono text-xs font-bold ${
-                      done
-                        ? 'cmd-badge-meadow'
-                        : 'bg-[var(--surface-card)] border-[var(--border-strong)] text-[var(--ink-secondary)]'
-                    }`}
+        <div id="cmd-memories-grid" hidden={!showMemories}>
+          {showMemories && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {OPTIONAL_MEMORIES_DATA.map((mem) => {
+                const done = Boolean(checked[mem.id]);
+                return (
+                  <div
+                    key={mem.id}
+                    id={`memory-${mem.id}`}
+                    tabIndex={-1}
+                    className="scroll-mt-40 sm:scroll-mt-28 rounded-xl bg-[var(--surface-elevated)] p-3.5 flex items-start gap-3 text-xs outline-none"
                   >
-                    {done ? '✓' : '★'}
-                  </button>
-                  <div className="space-y-1 min-w-0">
-                    <p className="font-semibold text-sm text-[var(--ink-primary)]">{mem.name}</p>
-                    <p className="text-[11px] font-mono text-[var(--accent-sky)]">
-                      {mem.unlockAndLocation} · {mem.floorsAndCap}
-                    </p>
-                    <p className="text-[var(--ink-secondary)] leading-relaxed">{mem.bossAndReward}</p>
+                    <button
+                      type="button"
+                      role="checkbox"
+                      aria-checked={done}
+                      aria-label={`Mark ${mem.name} complete`}
+                      onClick={() => onToggleItem(mem.id)}
+                      className={`mt-0.5 h-9 w-9 shrink-0 rounded-lg border flex items-center justify-center font-mono text-xs font-bold ${
+                        done
+                          ? 'cmd-badge-meadow'
+                          : 'bg-[var(--surface-card)] border-[var(--border-strong)] text-[var(--ink-secondary)]'
+                      }`}
+                    >
+                      {done ? '✓' : '★'}
+                    </button>
+                    <div className="space-y-1 min-w-0">
+                      <p className="font-semibold text-sm text-[var(--ink-primary)]">{mem.name}</p>
+                      <p className="text-[11px] font-mono text-[var(--accent-sky)]">
+                        {mem.unlockAndLocation} · {mem.floorsAndCap}
+                      </p>
+                      <p className="text-[var(--ink-secondary)] leading-relaxed">{mem.bossAndReward}</p>
+                    </div>
                   </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
+                );
+              })}
+            </div>
+          )}
+        </div>
       </section>
     </div>
   );

@@ -73,7 +73,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
     floorsAndRules: 'Guardian of the Flame — 22F Total (Checkpoint 10F, Fire Apple 21F, Boss 22F)',
     title: 'Chapter II — Guardian of the Flame (22F), Black Mage & Thief Steal',
     importantNote:
-      'Floor Count Reminder: Guardian of the Flame is 22F on Switch and PS4 (NOT 20F — regular floors run 1F–20F, the Fire Apple and Change Crystal sit on 21F, and Phoenix waits on 22F). To unlock Thief, steal the sparkling sack from Merchant Hero X inside an Item Shop Trap and reach the floor stairs on foot WITHOUT using Teleport Wings!',
+      'Floor Count Reminder: Guardian of the Flame is 22F on Switch and PS4 (NOT 20F — regular floors run 1F–20F, the Fire Apple and Change Crystal sit on 21F, and Phoenix waits on 22F). To unlock Thief, steal the sparkling sack from Dungeon Hero X inside an Item Shop Trap and reach the floor stairs on foot WITHOUT using Teleport Wings!',
     summary:
       'Climb Fuego Mines (22F): grab Black Mage on 10F (and check the 10F door to open a hidden Empty House dungeon), watch for Duel Traps, Item Shop Traps (for Thief), and Fire/Gold gear, pick up the Fire Apple on 21F, and defeat Phoenix on 22F.',
     steps: [
@@ -94,7 +94,7 @@ export const WALKTHROUGH_STOPS: WalkthroughStop[] = [
       threats: 'Summons Mach allies, darts away across the room, heals itself with Revivifying Flames (10% heal + status cure), and casts room-wide Flames of Rebirth (Fire area attack + heal).',
       strategy: [
         'Keep White Mage Protect and Shell (or Knight Slow Burner) active; Poison and ranged Water or Blizzard books punish Phoenix whenever it flies back.',
-        'Clear summoned Mach quickly or focus Phoenix down before Flames of Rebirth resets the fight. Bring Hi-Potions and activate a Phoenix Down before entering if you want a revival safety net.',
+        'Clear summoned Mach quickly or focus Phoenix down before Flames of Rebirth resets the fight. Bring Hi-Potions, and use a Phoenix Down once you arrive on 22F if you want a revival safety net (Raise only lasts on the current floor).',
       ],
     },
     storyModeEssential: true,
