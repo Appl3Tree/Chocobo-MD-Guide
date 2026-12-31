@@ -48,7 +48,7 @@ export function HubView({
               Chocobo’s Mystery Dungeon Every Buddy! — 100% Memory Codex
             </h2>
             <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
-              Datamined & multi-source verified 100% companion covering all 6 Chapters (Flame 22F, Ancient Ruins 45F,
+              Complete 100% companion covering all 6 Chapters (Flame 22F, Ancient Ruins 45F,
               Chocobo’s Memories 99F, Mystery Dungeon 50F, Interdimensional Rift 6F, Insatiable Hunger 500F), all 14
               base playable jobs (231,140 JP), 144 base buddies, +99 overhoning, 7-slot No-Stun/ALL-Brand Forge builds,
               and the 34-trophy PS4 Platinum.

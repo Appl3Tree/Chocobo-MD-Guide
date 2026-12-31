@@ -57,7 +57,7 @@ export const NAV_TABS: {
   { id: 'gear-forge', label: 'Gear, Brands & +99 Forge', shortLabel: 'Forge & Gear', description: '59 Talons, 53 Saddles, 28 Collars, ALL Brand & 7-slot builds' },
   { id: 'superbosses', label: 'Superbosses & Hard Mode', shortLabel: 'Bosses', description: 'Reaper, Endgame Superbosses, Hero X shoplifting & Wii/DS+ deltas' },
   { id: 'trophies', label: '34 Trophies & Farming', shortLabel: 'Trophies', description: 'Complete 34-trophy PS4 Platinum list, Pain for Gain JP & 2P Co-op' },
-  { id: 'notes', label: 'Lostime Journal', shortLabel: 'Journal', description: 'Per-account job/hone/floor telemetry, notes, JSON backup & Cloud Sync' },
+  { id: 'notes', label: 'Lostime Journal', shortLabel: 'Journal', description: 'Per-account job/hone/floor status, notes, JSON backup & Cloud Sync' },
 ];
 
 export const MEMORY_GATES: { id: string; label: string; requiredIds: string[] }[] = [

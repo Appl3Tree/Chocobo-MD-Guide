@@ -97,7 +97,7 @@ export function NotesView({
     a.download = `chocobo-md-guide-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    setFeedback({ kind: 'ok', text: 'Backup JSON exported (includes progress, notes & Lostime telemetry).' });
+    setFeedback({ kind: 'ok', text: 'Backup JSON exported (includes progress, notes & Lostime status).' });
   };
 
   const handleImportFile = async (file: File) => {
@@ -133,7 +133,7 @@ export function NotesView({
       <section className="rounded-2xl cmd-card p-5 space-y-4">
         <div>
           <h2 className="font-display text-xl font-bold text-[var(--ink-primary)]">
-            Lostime Run Telemetry (Job, Buddy, Forge Hone & Endless Floor)
+            Lostime Run Status (Job, Buddy, Forge Hone & Endless Floor)
           </h2>
           <p className="text-xs text-[var(--ink-secondary)]">
             Stored per account locally and included in JSON Backup Export/Import.
@@ -234,7 +234,7 @@ export function NotesView({
                     // Ignore storage error
                   }
                   setConfirmReset(false);
-                  setFeedback({ kind: 'ok', text: 'All Chocobo’s Mystery Dungeon progress and local telemetry have been reset.' });
+                  setFeedback({ kind: 'ok', text: 'All Chocobo’s Mystery Dungeon progress and local run status have been reset.' });
                 }}
                 className="cmd-btn-danger-solid min-h-9 rounded-lg px-3 py-1.5 text-xs font-semibold"
               >

@@ -72,7 +72,7 @@ export function WalkthroughView({
               Chapters I–VI Walkthrough & Optional Town/Retro Memories
             </h2>
             <p className="text-xs text-[var(--ink-secondary)]">
-              Datamined exact floor counts (Flame 22F, Ancient Ruins 45F, Dark 50F, Chocobo’s Memories 99F, Endless 500F).
+              Exact floor counts (Flame 22F, Ancient Ruins 45F, Dark 50F, Chocobo’s Memories 99F, Endless 500F).
             </p>
           </div>
           <label className="inline-flex items-center gap-2 min-h-8 py-1 px-2 rounded-lg text-xs font-medium text-[var(--ink-secondary)] cursor-pointer hover:bg-[var(--surface-elevated)]">
@@ -147,12 +147,14 @@ export function WalkthroughView({
                       {isDone ? '✓' : stop.order}
                     </button>
                     <div className="space-y-1">
-                      <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
-                        <span className="rounded px-2 py-0.5 font-semibold cmd-badge-amber">{stop.arcLabel}</span>
-                        <span className="rounded px-2 py-0.5 cmd-badge-sky">{stop.floorsAndRules}</span>
-                      </div>
+                      <p className="text-[11px] font-mono font-semibold text-[var(--accent-amber)]">
+                        {stop.arcLabel}
+                      </p>
                       <h3 className="font-display text-lg font-bold text-[var(--ink-primary)]">
                         <SpoilerText text={headingText} spoilerSafe={spoilerSafe} />
+                        <span className="ml-2 font-mono text-xs font-normal text-[var(--ink-muted)]">
+                          {stop.floorsAndRules}
+                        </span>
                       </h3>
                     </div>
                   </div>
@@ -171,7 +173,7 @@ export function WalkthroughView({
                 {stop.importantNote && (
                   <div className="rounded-xl cmd-callout-coral p-3.5 text-xs leading-relaxed text-[var(--ink-primary)]">
                     <span className="font-mono font-bold uppercase text-[var(--accent-coral)] mr-1.5">
-                      VERIFIED NOTE:
+                      KEY NOTE:
                     </span>
                     <SpoilerText text={stop.importantNote} spoilerSafe={spoilerSafe} />
                   </div>
@@ -213,7 +215,7 @@ export function WalkthroughView({
                   <div className="rounded-xl cmd-callout-amber p-3.5 space-y-2 text-xs">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <p className="font-display text-sm font-bold text-[var(--ink-primary)]">
-                        Boss Dossier: <SpoilerText text={stop.boss.name} spoilerSafe={spoilerSafe} />
+                        Boss Guide: <SpoilerText text={stop.boss.name} spoilerSafe={spoilerSafe} />
                       </p>
                       <span className="font-mono text-[11px] text-[var(--accent-amber)]">{stop.boss.floorAndStats}</span>
                     </div>

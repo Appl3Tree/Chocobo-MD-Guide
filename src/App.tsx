@@ -78,7 +78,7 @@ const STATIC_SEARCH_DOCS: SearchDoc[] = [
   },
   {
     id: 'search-journal',
-    title: 'Lostime Journal — Telemetry, Notes & JSON Backup Export/Import',
+    title: 'Lostime Journal — Run Status, Notes & JSON Backup Export/Import',
     subtitle: 'Track Active Job, Buddy BP, Talon/Saddle Hone, Endless floor, synced notes & Cloud Sync',
     category: 'JOURNAL',
     tab: 'notes',
@@ -288,9 +288,12 @@ export default function App() {
           </div>
         </div>
 
+      </header>
+
+      <div inert={anyModalOpen} className="border-b border-[var(--border-subtle)] bg-[var(--surface-canvas)]">
         <nav
           aria-label="Chocobo's Mystery Dungeon Guide Sections"
-          className="mx-auto max-w-7xl px-4 pb-2.5 flex items-center gap-1.5 overflow-x-auto"
+          className="mx-auto max-w-7xl px-4 py-2 flex items-center gap-1.5 overflow-x-auto"
         >
           {NAV_TABS.map((tab) => {
             const active = companion.activeTab === tab.id;
@@ -310,7 +313,7 @@ export default function App() {
             );
           })}
         </nav>
-      </header>
+      </div>
 
       <main id="main-content" tabIndex={-1} inert={anyModalOpen} className="flex-1 mx-auto w-full max-w-7xl px-4 py-6 outline-none">
         {companion.activeTab === 'hub' && (
