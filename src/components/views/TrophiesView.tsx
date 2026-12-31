@@ -83,7 +83,7 @@ export function TrophiesView({ checked, spoilerSafe, onToggleItem }: TrophiesVie
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 text-xs">
           {data.farming.map((f) => (
-            <div key={f.id} className="rounded-xl bg-[var(--surface-elevated)] p-3.5 space-y-1">
+            <div key={f.id} className="min-w-0 break-words rounded-xl bg-[var(--surface-elevated)] p-3.5 space-y-1">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="rounded px-2 py-0.5 font-mono text-[10px] font-bold cmd-badge-amber">{f.tag}</span>
                 <span className="font-mono text-[11px] text-[var(--accent-sky)]">{f.yieldSummary}</span>
@@ -99,7 +99,7 @@ export function TrophiesView({ checked, spoilerSafe, onToggleItem }: TrophiesVie
         {data.trophies.map((tr) => {
           const done = Boolean(checked[tr.id]);
           return (
-            <article key={tr.id} className="rounded-2xl cmd-card p-4 flex items-start gap-3">
+            <article key={tr.id} className="min-w-0 rounded-2xl cmd-card p-4 flex items-start gap-3">
               <button
                 type="button"
                 role="checkbox"
@@ -114,7 +114,7 @@ export function TrophiesView({ checked, spoilerSafe, onToggleItem }: TrophiesVie
               >
                 {done ? '✓' : tr.number}
               </button>
-              <div className="space-y-1 min-w-0 flex-1">
+              <div className="space-y-1 min-w-0 flex-1 break-words">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="font-semibold text-sm text-[var(--ink-primary)]">{tr.name}</h3>
                   <span className="rounded px-2 py-0.5 font-mono text-[10px] font-bold cmd-badge-amber">

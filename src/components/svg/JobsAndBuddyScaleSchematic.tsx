@@ -4,14 +4,34 @@ interface JobsAndBuddyScaleSchematicProps {
 
 export function JobsAndBuddyScaleSchematic({ spoilerSafe }: JobsAndBuddyScaleSchematicProps) {
   return (
-    <div className="rounded-2xl cmd-card p-4 space-y-2">
+    <div className="min-w-0 max-w-full rounded-2xl cmd-card p-4 space-y-2">
       <p className="text-xs font-mono font-semibold uppercase tracking-wider text-[var(--accent-sky)]">
         14 Base Jobs (231,140 JP) & 144 Base Buddies Scaling Blueprint
       </p>
-      <div className="w-full overflow-x-auto">
+
+      <div className="sm:hidden space-y-2.5 text-xs">
+        <div className="min-w-0 rounded-xl bg-[var(--surface-elevated)] p-3 space-y-1">
+          <p className="font-bold text-[var(--ink-primary)]">14 Base Jobs · Lv. 8 Mastery = 231,140 Total JP</p>
+          <p className="text-[var(--ink-secondary)]">• 10 Wii + Red Mage (DS+) + Beastmaster / Machinist / {spoilerSafe ? '14th Job' : 'Alpha'}</p>
+          <p className="text-[var(--ink-secondary)]">• 500F Trio: Freelancer Lv.8 (Camilla!) + Scholar + Beastmaster</p>
+          <p className="text-[var(--ink-secondary)]">• #1 JP Farm: Pain for Gain (150/300/1,000 JP + 20k Gil/run)</p>
+          <p className="font-mono text-[11px] text-[var(--accent-amber)]">JP Tiers: 12,700 · 15,240 · 17,780 · 19,050 (doubles/level)</p>
+          <p className="text-[11px] text-[var(--ink-muted)]">Paid DLC ($1.99 ea.) = Buddy Chocobos ONLY — NOT playable jobs!</p>
+        </div>
+        <div className="min-w-0 rounded-xl bg-[var(--surface-elevated)] p-3 space-y-1">
+          <p className="font-bold text-[var(--ink-primary)]">144 Base Trophy Buddies (+ 14 Optional DLC = 158)</p>
+          <p className="text-[var(--ink-secondary)]">• 14 Characters (0 BP) · 112 Monsters (26 Families) · 18 Bosses</p>
+          <p className="text-[var(--ink-secondary)]">• Camilla (2 SP, 396 AoE) · Keeper (+83% Bonus Megaflare)</p>
+          <p className="text-[var(--ink-secondary)]">• Reaper (1 BP, +99% Bonus) · Hero X (5 BP, Heroes! ONLY)</p>
+          <p className="font-mono text-[11px] text-[var(--accent-sky)]">Unrecruitable: {spoilerSafe ? 'Final Story Boss' : 'The Destroyer'} · DLC Excluded from Trophies</p>
+          <p className="text-[11px] text-[var(--ink-muted)]">2P Local Co-op: Player 2 moves Buddy freely every single turn!</p>
+        </div>
+      </div>
+
+      <div className="hidden sm:block w-full min-w-0 max-w-full overflow-x-auto">
         <svg
           viewBox="0 0 880 232"
-          className="w-full min-w-[660px] h-auto"
+          className="block w-full h-auto"
           role="img"
           aria-label="14 Base Playable Jobs and 144 Base Buddies Equipment Bonus Scaling Blueprint"
         >

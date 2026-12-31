@@ -108,6 +108,7 @@
     min-height: 100vh;
     background-color: var(--surface-canvas);
     color: var(--ink-primary);
+    overflow-wrap: break-word;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -139,11 +140,15 @@
   }
 
   .cmd-card {
+    min-width: 0;
+    overflow-wrap: break-word;
     background-color: var(--surface-card);
     border: 1px solid var(--border-subtle);
   }
 
   .cmd-hero {
+    min-width: 0;
+    overflow-wrap: break-word;
     background: var(--surface-hero);
     border: 1px solid var(--border-strong);
   }

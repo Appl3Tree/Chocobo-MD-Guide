@@ -29,10 +29,10 @@ export function HubView({
   const plat = PLATFORM_META[platformMode];
 
   return (
-    <div className="space-y-6">
-      <section className="rounded-2xl cmd-hero p-5 sm:p-6 space-y-5">
+    <div className="min-w-0 space-y-6">
+      <section className="min-w-0 rounded-2xl cmd-hero p-5 sm:p-6 space-y-5">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-          <div className="space-y-2 max-w-3xl">
+          <div className="min-w-0 space-y-2 max-w-3xl">
             <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
               <span className="rounded-full px-2.5 py-0.5 font-semibold cmd-badge-amber">
                 SWITCH · PS4 · 2019
@@ -89,7 +89,7 @@ export function HubView({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-[var(--border-subtle)]">
-          <div className="rounded-xl cmd-card p-3.5 space-y-2">
+          <div className="min-w-0 rounded-xl cmd-card p-3.5 space-y-2">
             <p className="text-xs font-mono font-semibold uppercase text-[var(--accent-amber)]">
               Platform Lens
             </p>
@@ -111,7 +111,7 @@ export function HubView({
             <p className="text-xs text-[var(--ink-secondary)] leading-relaxed">{plat.summary}</p>
           </div>
 
-          <div className="rounded-xl cmd-card p-3.5 space-y-2">
+          <div className="min-w-0 rounded-xl cmd-card p-3.5 space-y-2">
             <p className="text-xs font-mono font-semibold uppercase text-[var(--accent-sky)]">
               Playstyle Focus
             </p>
@@ -167,7 +167,7 @@ export function HubView({
               key={cat}
               type="button"
               onClick={() => onNavigateTab(tab)}
-              className="rounded-xl cmd-card p-3.5 text-left hover:border-[var(--accent-amber)] transition-all space-y-1"
+              className="min-w-0 rounded-xl cmd-card p-3.5 text-left hover:border-[var(--accent-amber)] transition-all space-y-1"
             >
               <p className="text-[11px] font-mono uppercase text-[var(--ink-muted)]">{label}</p>
               <p className="font-display text-lg font-bold text-[var(--ink-primary)]">
@@ -179,7 +179,7 @@ export function HubView({
       </section>
 
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="rounded-2xl cmd-card p-5 space-y-3">
+        <div className="min-w-0 rounded-2xl cmd-card p-5 space-y-3">
           <h3 className="font-display text-base font-bold text-[var(--ink-primary)]">
             Critical Progression Gates
           </h3>
@@ -202,7 +202,7 @@ export function HubView({
           </ul>
         </div>
 
-        <div className="rounded-2xl cmd-card p-5 space-y-3">
+        <div className="min-w-0 rounded-2xl cmd-card p-5 space-y-3">
           <h3 className="font-display text-base font-bold text-[var(--ink-primary)]">
             5 Story & Postgame Arcs
           </h3>

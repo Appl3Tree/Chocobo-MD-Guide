@@ -227,7 +227,7 @@ export default function App() {
             : 'Cloud Sync';
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--surface-canvas)] text-[var(--ink-primary)]">
+    <div className="min-h-screen max-w-full flex flex-col bg-[var(--surface-canvas)] text-[var(--ink-primary)]">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 rounded-lg px-3 py-2 text-xs font-semibold cmd-skip-link"
@@ -235,9 +235,9 @@ export default function App() {
         Skip to main content
       </a>
 
-      <header inert={anyModalOpen} className="sticky top-0 z-40 cmd-topbar border-b border-[var(--border-subtle)]">
-        <div className="mx-auto max-w-7xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
+      <header inert={anyModalOpen} className="sticky top-0 z-40 w-full min-w-0 max-w-full cmd-topbar border-b border-[var(--border-subtle)]">
+        <div className="mx-auto w-full min-w-0 max-w-7xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0 max-w-full">
             <a
               href="https://appl3tree.github.io/FF-Guides/"
               className="btn-secondary min-h-9 inline-flex items-center rounded-lg px-2.5 py-1.5 text-xs font-mono font-semibold shrink-0"
@@ -302,10 +302,10 @@ export default function App() {
 
       </header>
 
-      <div inert={anyModalOpen} className="border-b border-[var(--border-subtle)] bg-[var(--surface-canvas)]">
+      <div inert={anyModalOpen} className="w-full min-w-0 max-w-full border-b border-[var(--border-subtle)] bg-[var(--surface-canvas)]">
         <nav
           aria-label="Chocobo's Mystery Dungeon Guide Sections"
-          className="mx-auto max-w-7xl px-4 py-2 flex items-center gap-1.5 overflow-x-auto"
+          className="mx-auto w-full min-w-0 max-w-7xl px-4 py-2 flex flex-wrap items-center gap-1.5"
         >
           {NAV_TABS.map((tab) => {
             const active = companion.activeTab === tab.id;
@@ -327,7 +327,7 @@ export default function App() {
         </nav>
       </div>
 
-      <main id="main-content" tabIndex={-1} inert={anyModalOpen} className="flex-1 mx-auto w-full max-w-7xl px-4 py-6 outline-none">
+      <main id="main-content" tabIndex={-1} inert={anyModalOpen} className="flex-1 mx-auto w-full min-w-0 max-w-7xl px-4 py-6 outline-none">
         {companion.activeTab === 'hub' && (
           <HubView
             checked={state.checked}
@@ -395,7 +395,7 @@ export default function App() {
         )}
       </main>
 
-      <footer inert={anyModalOpen} className="border-t border-[var(--border-subtle)] py-5 text-center text-xs text-[var(--ink-muted)]">
+      <footer inert={anyModalOpen} className="w-full min-w-0 max-w-full border-t border-[var(--border-subtle)] px-4 py-5 text-center text-xs text-[var(--ink-muted)]">
         <p>
           Chocobo’s Mystery Dungeon Every Buddy! — 100% Memory Codex · Part of the{' '}
           <a href="https://appl3tree.github.io/FF-Guides/" className="underline hover:text-[var(--accent-amber)]">
