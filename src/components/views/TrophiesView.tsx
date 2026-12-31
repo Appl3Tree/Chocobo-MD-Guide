@@ -46,7 +46,7 @@ export function TrophiesView({ checked, spoilerSafe, onToggleItem }: TrophiesVie
   if (loadErr) {
     return (
       <div role="alert" className="rounded-2xl cmd-card p-8 text-center space-y-3 text-sm">
-        <p className="text-[var(--accent-coral)] font-semibold">Failed to load Trophies & Farming data chunk.</p>
+        <p className="text-[var(--accent-coral)] font-semibold">Could not load the Trophies & Farming guide.</p>
         <button type="button" onClick={() => setAttempt((n) => n + 1)} className="btn-primary min-h-9 rounded-lg px-4 py-2 text-xs font-semibold">
           Retry Load
         </button>
@@ -125,7 +125,7 @@ export function TrophiesView({ checked, spoilerSafe, onToggleItem }: TrophiesVie
                   <SpoilerText text={tr.requirement} spoilerSafe={spoilerSafe} />
                 </p>
                 <p className="text-[11px] text-[var(--ink-muted)] leading-relaxed">
-                  <strong>Verified Quirk / Tip:</strong>{' '}
+                  <strong>Tip:</strong>{' '}
                   <SpoilerText text={tr.verifiedTip} spoilerSafe={spoilerSafe} />
                 </p>
               </div>

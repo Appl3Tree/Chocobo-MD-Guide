@@ -54,8 +54,8 @@ function loadCompanion(): CompanionState {
 const STATIC_SEARCH_DOCS: SearchDoc[] = [
   {
     id: 'search-superbosses',
-    title: 'Superboss Tactics, Hard Mode & Safe Hero X Shoplifting',
-    subtitle: 'Reaper (1 BP), Dungeon Hero X, 99F/450F Dragon, 49F/499F Weapon, Rift 5F, Hard Mode 6-rules & Wii/DS+ deltas',
+    title: 'Superboss Tactics, Hard Mode & Safe Hero X Stealing',
+    subtitle: 'Reaper (1 Buddy Point), Dungeon Hero X, 99F/450F Dragon, 49F/499F Weapon, Rift 5F, Hard Mode rules & version differences',
     category: 'SUPERBOSSES',
     tab: 'superbosses',
     keywords: 'reaper mog beam x shoplift thief memory hard mode wii ds pop-up duel romantic phrases 2p co-op alexander magicite',
@@ -78,11 +78,11 @@ const STATIC_SEARCH_DOCS: SearchDoc[] = [
   },
   {
     id: 'search-journal',
-    title: 'Lostime Journal — Run Status, Notes & JSON Backup Export/Import',
-    subtitle: 'Track Active Job, Buddy BP, Talon/Saddle Hone, Endless floor, synced notes & Cloud Sync',
+    title: 'Lostime Journal — Run Status, Notes & Backup Files',
+    subtitle: 'Track your active Job, Buddy, Talon/Saddle upgrades, Endless floor, notes, backup files & Cloud Sync',
     category: 'JOURNAL',
     tab: 'notes',
-    keywords: 'notes journal telemetry backup export import json cloud sync reset',
+    keywords: 'notes journal run status backup export import save load cloud sync reset',
   },
 ];
 
@@ -214,6 +214,18 @@ export default function App() {
 
   const anyModalOpen = Boolean(conflict) || authOpen || paletteOpen;
 
+  const syncButtonLabel = !user
+    ? 'Cloud Sync'
+    : syncStatus === 'syncing'
+      ? 'Syncing…'
+      : syncStatus === 'synced'
+        ? 'Synced'
+        : syncStatus === 'conflict'
+          ? 'Sync Conflict'
+          : syncStatus === 'error'
+            ? 'Sync Error'
+            : 'Cloud Sync';
+
   return (
     <div className="min-h-screen flex flex-col bg-[var(--surface-canvas)] text-[var(--ink-primary)]">
       <a
@@ -283,7 +295,7 @@ export default function App() {
               onClick={openAuthModal}
               className="btn-primary min-h-9 rounded-lg px-3 py-1.5 text-xs font-semibold"
             >
-              {user ? `Synced (${syncStatus})` : 'Cloud Sync'}
+              {syncButtonLabel}
             </button>
           </div>
         </div>

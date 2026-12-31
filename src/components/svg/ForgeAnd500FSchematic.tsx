@@ -6,7 +6,7 @@ export function ForgeAnd500FSchematic({ spoilerSafe }: ForgeAnd500FSchematicProp
   return (
     <div className="rounded-2xl cmd-card p-4 space-y-2">
       <p className="text-xs font-mono font-semibold uppercase tracking-wider text-[var(--accent-meadow)]">
-        Verified +99 Overhone Cap, ALL Brand Fusion & 500F Boss Loop
+        +99 Overhone Cap, ALL Brand Fusion & 500F Boss Loop
       </p>
       <div className="w-full overflow-x-auto">
         <svg

@@ -43,7 +43,7 @@ export function SuperbossesView({ spoilerSafe }: SuperbossesViewProps) {
   if (loadErr) {
     return (
       <div role="alert" className="rounded-2xl cmd-card p-8 text-center space-y-3 text-sm">
-        <p className="text-[var(--accent-coral)] font-semibold">Failed to load Superbosses & Hard Mode chunk.</p>
+        <p className="text-[var(--accent-coral)] font-semibold">Could not load the Superbosses & Hard Mode guide.</p>
         <button type="button" onClick={() => setAttempt((n) => n + 1)} className="btn-primary min-h-9 rounded-lg px-4 py-2 text-xs font-semibold">
           Retry Load
         </button>
@@ -54,7 +54,7 @@ export function SuperbossesView({ spoilerSafe }: SuperbossesViewProps) {
   if (!data) {
     return (
       <div role="status" className="rounded-2xl cmd-card p-8 text-center text-sm text-[var(--ink-muted)]">
-        Loading Superboss Tactics, Hard Mode & Wii/DS+ Delta Matrix…
+        Loading Superboss Tactics, Hard Mode & Version Differences…
       </div>
     );
   }
@@ -64,10 +64,10 @@ export function SuperbossesView({ spoilerSafe }: SuperbossesViewProps) {
       <section className="rounded-2xl cmd-card p-5 space-y-4">
         <div>
           <h2 className="font-display text-xl font-bold text-[var(--ink-primary)]">
-            Superboss Tactics & Safe Dungeon Hero X Shoplifting
+            Superboss Tactics & Safe Dungeon Hero X Stealing
           </h2>
           <p className="text-xs text-[var(--ink-secondary)]">
-            Verified BP counts, Bookmark farming windows, Alexander Magicite dispels, and 2P Co-op positioning.
+            Exact Buddy Point (BP) counts, Bookmark retry spots, Alexander Magicite buff-clearing, and 2-Player Co-op tips.
           </p>
         </div>
 

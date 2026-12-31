@@ -19,6 +19,15 @@ interface AuthSyncModalProps {
   onForceSync: () => Promise<void>;
 }
 
+const SYNC_STATUS_LABELS: Record<SyncStatus, string> = {
+  idle: 'Ready',
+  syncing: 'Syncing…',
+  synced: 'Synced',
+  conflict: 'Conflict — choose a copy',
+  error: 'Could not sync',
+  'local-only': 'Saved on this device only',
+};
+
 function humanizeAuthError(err: unknown): string {
   const raw = err instanceof Error ? err.message : String(err);
   if (raw.includes('auth/popup-blocked')) return 'Popup was blocked — allow popups for this site and try again.';
@@ -26,7 +35,7 @@ function humanizeAuthError(err: unknown): string {
   if (raw.includes('auth/weak-password')) return 'Password must be at least 6 characters.';
   if (raw.includes('auth/too-many-requests')) return 'Too many attempts — wait a moment before trying again.';
   if (raw.includes('auth/network-request-failed')) return 'Network error — check your connection and try again.';
-  return 'Authentication failed — check your credentials and try again.';
+  return 'Sign-in failed — check your email and password and try again.';
 }
 
 export function AuthSyncModal({
@@ -158,7 +167,7 @@ export function AuthSyncModal({
               Cloud Sync & Account
             </h2>
             <p className="text-xs text-[var(--ink-muted)] mt-0.5">
-              Syncs to Firestore <span className="font-mono">/users/&#123;uid&#125;/guides/chocobo-md</span>
+              Syncs your checklist progress and notes to your cloud account.
             </p>
           </div>
           <button
@@ -175,8 +184,8 @@ export function AuthSyncModal({
           <div className="rounded-xl cmd-callout-amber p-4 text-xs space-y-2 text-[var(--ink-secondary)]">
             <p className="font-semibold text-[var(--accent-amber)]">Local-Only Mode Active</p>
             <p>
-              Firebase keys are not set in this build. Your Chocobo’s Mystery Dungeon progress saves automatically to
-              localStorage and can be exported/imported via JSON in the Lostime Journal tab.
+              Cloud sync is not turned on for this site. Your Chocobo’s Mystery Dungeon progress saves automatically on
+              this device, and you can save or load a backup file anytime in the Lostime Journal tab.
             </p>
           </div>
         ) : user ? (
@@ -184,7 +193,7 @@ export function AuthSyncModal({
             <div className="rounded-xl cmd-callout-sky p-4 text-sm space-y-1">
               <p className="font-semibold text-[var(--ink-primary)]">{user.email ?? 'Signed-in account'}</p>
               <p className="text-xs text-[var(--ink-secondary)]">
-                Sync Status: <span className="font-mono font-semibold uppercase">{syncStatus}</span>
+                Sync Status: <span className="font-semibold">{SYNC_STATUS_LABELS[syncStatus]}</span>
               </p>
               {syncError && <p className="text-xs text-[var(--accent-coral)]">{syncError}</p>}
             </div>

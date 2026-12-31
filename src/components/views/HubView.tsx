@@ -204,7 +204,7 @@ export function HubView({
 
         <div className="rounded-2xl cmd-card p-5 space-y-3">
           <h3 className="font-display text-base font-bold text-[var(--ink-primary)]">
-            5 Verified Arcs of Every Buddy!
+            5 Story & Postgame Arcs
           </h3>
           <ul className="space-y-2 text-xs">
             {ARC_META.map((a) => (

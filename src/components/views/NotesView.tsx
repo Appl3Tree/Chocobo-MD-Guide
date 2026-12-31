@@ -16,14 +16,24 @@ interface TelemetryState {
 }
 
 const DEFAULT_TELEMETRY: TelemetryState = {
-  activeJob: 'Freelancer Lv. 1',
-  activeBuddy: 'Camilla (0 BP)',
-  talonAndSaddle: '7-Slot Irma +0 / Volg +0',
-  endlessFloor: 'Not Entered',
+  activeJob: '',
+  activeBuddy: '',
+  talonAndSaddle: '',
+  endlessFloor: '',
 };
 
 function telemetryKey(uid?: string | null): string {
   return uid ? `chocoboMdGuide.telemetry.v1:uid:${uid}` : 'chocoboMdGuide.telemetry.v1';
+}
+
+function humanizeImportError(raw?: string): string {
+  if (!raw) return 'Could not load that backup file.';
+  if (raw.includes('512 KiB')) return 'That backup file is too large. Choose a smaller backup file.';
+  if (raw.includes('belongs to guide')) return 'That backup file belongs to a different Final Fantasy guide.';
+  if (raw.includes('Unsupported') || raw.includes('must declare')) {
+    return 'This guide cannot open that backup file format. Save a fresh backup from this guide.';
+  }
+  return 'Invalid backup file — choose a backup file saved from this Chocobo’s Mystery Dungeon guide.';
 }
 
 function sanitizeTelemetry(raw: unknown): TelemetryState {
@@ -97,19 +107,19 @@ export function NotesView({
     a.download = `chocobo-md-guide-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    setFeedback({ kind: 'ok', text: 'Backup JSON exported (includes progress, notes & Lostime status).' });
+    setFeedback({ kind: 'ok', text: 'Backup file saved (includes your progress, notes, and run status).' });
   };
 
   const handleImportFile = async (file: File) => {
     if (file.size > MAX_IMPORT_BYTES) {
-      setFeedback({ kind: 'err', text: 'Backup file exceeds the 512 KiB safety limit.' });
+      setFeedback({ kind: 'err', text: 'That backup file is too large. Choose a smaller backup file.' });
       return;
     }
     try {
       const text = await file.text();
       const res = parseImportJson(text);
       if (!res.ok || !res.state) {
-        setFeedback({ kind: 'err', text: res.error ?? 'Failed to import JSON backup.' });
+        setFeedback({ kind: 'err', text: humanizeImportError(res.error) });
         return;
       }
       onImportState(res.state);
@@ -122,9 +132,9 @@ export function NotesView({
           // Ignore storage error
         }
       }
-      setFeedback({ kind: 'ok', text: 'Backup imported and verified cleanly!' });
+      setFeedback({ kind: 'ok', text: 'Backup file loaded!' });
     } catch {
-      setFeedback({ kind: 'err', text: 'Unable to read or parse the selected backup file.' });
+      setFeedback({ kind: 'err', text: 'Could not read that backup file. Please try another file.' });
     }
   };
 
@@ -136,17 +146,17 @@ export function NotesView({
             Lostime Run Status (Job, Buddy, Forge Hone & Endless Floor)
           </h2>
           <p className="text-xs text-[var(--ink-secondary)]">
-            Stored per account locally and included in JSON Backup Export/Import.
+            Saved on this device for your current account and included when you save or load a backup file.
           </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
           {(
             [
-              ['activeJob', 'Active Job & Level', 'e.g. Beastmaster Lv. 8'],
-              ['activeBuddy', 'Active Buddy & BP Goal', 'e.g. Camilla / Boss 3/5 BP'],
-              ['talonAndSaddle', 'Talon & Saddle Hone', 'e.g. Irma +95 / Volg +95'],
-              ['endlessFloor', 'Endless Floor Bookmark', 'e.g. 450F / 499F'],
+              ['activeJob', 'Active Job & Level', 'e.g. Knight Lv. 3'],
+              ['activeBuddy', 'Active Buddy & BP Goal', 'e.g. Cid or Steel Bat'],
+              ['talonAndSaddle', 'Talon & Saddle Upgrade', 'e.g. Leather +4 / Fire +3'],
+              ['endlessFloor', 'Deepest Floor Reached', 'e.g. Guardian of the Flame 10F'],
             ] as const
           ).map(([field, label, placeholder]) => (
             <label key={field} className="block space-y-1">
@@ -166,7 +176,7 @@ export function NotesView({
       <section className="rounded-2xl cmd-card p-5 space-y-3">
         <div className="flex items-center justify-between gap-2">
           <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
-            Synced Lostime Notes & Missing Items / Buddies List
+            Personal Lostime Notes & Missing Items / Buddies List
           </h2>
           <span className="text-[11px] font-mono text-[var(--ink-muted)]">
             {utf8ByteLength(state.notes).toLocaleString()} / {MAX_NOTES_UTF8_BYTES.toLocaleString()} bytes
@@ -184,18 +194,18 @@ export function NotesView({
 
       <section className="rounded-2xl cmd-card p-5 space-y-4">
         <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
-          JSON Backup Portability & Cloud Sync
+          Backup Files & Cloud Sync
         </h2>
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={handleExport} className="btn-primary min-h-9 rounded-lg px-4 py-2 text-xs font-semibold">
-            Export JSON Backup
+            Save Backup File
           </button>
           <button
             type="button"
             onClick={() => fileRef.current?.click()}
             className="btn-secondary min-h-9 rounded-lg px-4 py-2 text-xs font-semibold"
           >
-            Import JSON Backup
+            Load Backup File
           </button>
           <input
             ref={fileRef}
@@ -222,7 +232,7 @@ export function NotesView({
             </button>
           ) : (
             <div className="flex flex-wrap items-center gap-2 ml-auto">
-              <span className="text-xs text-[var(--accent-coral)] font-semibold">Confirm wipe?</span>
+              <span className="text-xs text-[var(--accent-coral)] font-semibold">Reset all progress and notes?</span>
               <button
                 type="button"
                 onClick={() => {

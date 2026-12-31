@@ -61,8 +61,8 @@ export function SyncConflictModal({ conflict, labelForId, onResolve }: SyncConfl
             Cloud Sync Conflict Detected
           </h2>
           <p id="cmd-conflict-desc" className="text-xs text-[var(--ink-secondary)] mt-1">
-            This browser and your cloud save both have unique Chocobo’s Mystery Dungeon completions or notes. Choose how
-            to reconcile them:
+            This device and your cloud account both have different Chocobo’s Mystery Dungeon progress or notes. Choose
+            which version to keep:
           </p>
         </div>
 
@@ -76,7 +76,7 @@ export function SyncConflictModal({ conflict, labelForId, onResolve }: SyncConfl
                 <li key={id}>• {labelForId(id)}</li>
               ))}
               {conflict.onlyLocalIds.length > 12 && <li className="italic">+{conflict.onlyLocalIds.length - 12} more…</li>}
-              {conflict.onlyLocalIds.length === 0 && <li className="italic">Notes differ only.</li>}
+              {conflict.onlyLocalIds.length === 0 && <li className="italic">No unique checklist items.</li>}
             </ul>
           </div>
 
@@ -89,20 +89,20 @@ export function SyncConflictModal({ conflict, labelForId, onResolve }: SyncConfl
                 <li key={id}>• {labelForId(id)}</li>
               ))}
               {conflict.onlyCloudIds.length > 12 && <li className="italic">+{conflict.onlyCloudIds.length - 12} more…</li>}
-              {conflict.onlyCloudIds.length === 0 && <li className="italic">Notes differ only.</li>}
+              {conflict.onlyCloudIds.length === 0 && <li className="italic">No unique checklist items.</li>}
             </ul>
           </div>
         </div>
 
         <div className="flex flex-wrap justify-end gap-2 pt-2">
           <button type="button" onClick={() => void onResolve('local')} className="btn-secondary min-h-9 rounded-lg px-3.5 py-2 text-xs font-semibold">
-            Keep Local
+            Keep This Device
           </button>
           <button type="button" onClick={() => void onResolve('cloud')} className="btn-secondary min-h-9 rounded-lg px-3.5 py-2 text-xs font-semibold">
-            Keep Cloud
+            Keep Cloud Copy
           </button>
           <button ref={mergeBtnRef} type="button" onClick={() => void onResolve('merge')} className="btn-primary min-h-9 rounded-lg px-4 py-2 text-xs font-semibold">
-            Merge Both (Recommended)
+            Combine Both (Recommended)
           </button>
         </div>
       </div>

@@ -27,9 +27,9 @@ const STATIC_JOB_IDS: TrackableItem[] = [
 ];
 
 const STATIC_BUDDY_IDS: TrackableItem[] = [
-  { id: 'bud-01-camilla', label: 'Buddy: Camilla (0 BP — #1 500F Meta)', category: 'buddy', tab: 'jobs-buddies' },
+  { id: 'bud-01-camilla', label: 'Buddy: Camilla (0 BP — Top 500F Partner)', category: 'buddy', tab: 'jobs-buddies' },
   { id: 'bud-02-keeper', label: 'Buddy: Keeper of Time (0 BP — Megaflare)', category: 'buddy', tab: 'jobs-buddies' },
-  { id: 'bud-03-reaper', label: 'Buddy: Reaper (1 BP — 99% EB)', category: 'buddy', tab: 'jobs-buddies' },
+  { id: 'bud-03-reaper', label: 'Buddy: Reaper (1 BP — 99% Equipment Bonus)', category: 'buddy', tab: 'jobs-buddies' },
   { id: 'bud-04-herox', label: 'Buddy: Dungeon Hero X (5 BP — Dungeon of Heroes!)', category: 'buddy', tab: 'jobs-buddies' },
   { id: 'bud-05-shinryu', label: 'Buddy: [[SPOILER:Dragon Superboss|Shinryu]] (5 BP)', category: 'buddy', tab: 'jobs-buddies' },
   { id: 'bud-06-omega', label: 'Buddy: [[SPOILER:Weapon Superboss|Omega]] (5 BP)', category: 'buddy', tab: 'jobs-buddies' },

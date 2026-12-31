@@ -49,10 +49,10 @@ export function JobsAndBuddyScaleSchematic({ spoilerSafe }: JobsAndBuddyScaleSch
             • 14 Characters (0 BP) · 112 Monsters (26 Families) · 18 Bosses
           </text>
           <text x="462" y="124" fontSize="11.5" className="svg-sub">
-            • Camilla (2 SP, 396 AoE) · Keeper (+83% EB Megaflare)
+            • Camilla (2 SP, 396 AoE) · Keeper (+83% Bonus Megaflare)
           </text>
           <text x="462" y="146" fontSize="11.5" className="svg-sub">
-            • Reaper (1 BP, +99% EB) · Hero X (5 BP, Heroes! ONLY)
+            • Reaper (1 BP, +99% Bonus) · Hero X (5 BP, Heroes! ONLY)
           </text>
           <text x="462" y="172" fontSize="10.2" fill="var(--accent-sky)" className="font-mono">
             Unrecruitable: {spoilerSafe ? 'Final Story Boss' : 'The Destroyer'} · DLC Excluded from Trophies

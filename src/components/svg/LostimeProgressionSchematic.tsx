@@ -31,7 +31,7 @@ export function LostimeProgressionSchematic({
       accent: 'var(--accent-sky)',
       tag: 'CHAPTERS IV–V',
       title: 'Light · Ruins (45F) · Dark',
-      sub1: 'DRK 30F · Ninja · Dark 50F',
+      sub1: 'Dark Knight 30F · Ninja · Dark 50F',
       sub2: 'Unlocks Pain for Gain (JP!)',
     },
     {
@@ -64,7 +64,7 @@ export function LostimeProgressionSchematic({
     <div className="rounded-2xl cmd-card p-4 space-y-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs font-mono font-semibold uppercase tracking-wider text-[var(--accent-amber)]">
-          Verified Lostime 6-Chapter & 500F Roadmap · Click any stage to jump
+          Lostime 6-Chapter & 500F Roadmap · Click any stage to jump
         </p>
         <span className="text-[11px] text-[var(--ink-muted)]">
           0 Permanent Missables · Incomplete Memories Move to Church Mirrors
@@ -78,7 +78,7 @@ export function LostimeProgressionSchematic({
           aria-label="Chocobo's Mystery Dungeon Every Buddy 6-Chapter and 500F Endless Progression Schematic"
         >
           <text x="20" y="30" className="svg-title" fontSize="13" aria-hidden="true">
-            EVERY BUDDY! — VERIFIED 100% ROADMAP (CH. I–V → PAIN FOR GAIN → 99F → RIFT → 500F)
+            EVERY BUDDY! — 100% ROADMAP (CH. I–V → PAIN FOR GAIN → 99F → RIFT → 500F)
           </text>
           <text x="20" y="49" className="svg-sub" fontSize="11" aria-hidden="true">
             All 14 playable jobs & 144 trophy buddies are 100% base game — 0 paid DLC required for Platinum!

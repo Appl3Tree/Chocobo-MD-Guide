@@ -41,7 +41,7 @@ export const PLATFORM_META: Record<
     label: 'Nintendo Switch — True 100% In-Game Codex',
     shortLabel: 'Switch 100%',
     summary:
-      'Identical gameplay, 14 base jobs, 144 base buddies, 140 gear pieces, 2P local Joy-Con co-op, and 500F Endless challenge (no system trophy layer; track all 34 milestones right here!).',
+      'Identical gameplay, 14 base jobs, 144 base buddies, 140 gear pieces, 2-Player local Joy-Con co-op, and the 500F Endless challenge (no built-in trophy list on Switch, so you can track all 34 milestones right here!).',
   },
 };
 
@@ -53,11 +53,11 @@ export const NAV_TABS: {
 }[] = [
   { id: 'hub', label: 'Lostime Codex Hub', shortLabel: 'Hub', description: '100% progress, Ch. I–VI roadmap & critical gates' },
   { id: 'walkthrough', label: 'Ch. I–VI & Memories', shortLabel: 'Walkthrough', description: '16 chronological stops + all optional town & retro memories' },
-  { id: 'jobs-buddies', label: '14 Jobs & 144 Buddies', shortLabel: 'Jobs & Buddies', description: 'All 14 base jobs (231,140 JP), 144 buddies & Camilla 500F meta' },
+  { id: 'jobs-buddies', label: '14 Jobs & 144 Buddies', shortLabel: 'Jobs & Buddies', description: 'All 14 base jobs (231,140 JP), 144 buddies & top 500F partners' },
   { id: 'gear-forge', label: 'Gear, Brands & +99 Forge', shortLabel: 'Forge & Gear', description: '59 Talons, 53 Saddles, 28 Collars, ALL Brand & 7-slot builds' },
-  { id: 'superbosses', label: 'Superbosses & Hard Mode', shortLabel: 'Bosses', description: 'Reaper, Endgame Superbosses, Hero X shoplifting & Wii/DS+ deltas' },
-  { id: 'trophies', label: '34 Trophies & Farming', shortLabel: 'Trophies', description: 'Complete 34-trophy PS4 Platinum list, Pain for Gain JP & 2P Co-op' },
-  { id: 'notes', label: 'Lostime Journal', shortLabel: 'Journal', description: 'Per-account job/hone/floor status, notes, JSON backup & Cloud Sync' },
+  { id: 'superbosses', label: 'Superbosses & Hard Mode', shortLabel: 'Bosses', description: 'Reaper, Endgame Superbosses, Hero X stealing & version differences' },
+  { id: 'trophies', label: '34 Trophies & Farming', shortLabel: 'Trophies', description: 'Complete 34-trophy PS4 Platinum list, Pain for Gain JP & 2-Player Co-op' },
+  { id: 'notes', label: 'Lostime Journal', shortLabel: 'Journal', description: 'Run status, personal notes, backup files & Cloud Sync' },
 ];
 
 export const MEMORY_GATES: { id: string; label: string; requiredIds: string[] }[] = [

@@ -59,7 +59,7 @@ export function JobsBuddiesView({ checked, spoilerSafe, onToggleItem }: JobsBudd
   if (loadErr) {
     return (
       <div role="alert" className="rounded-2xl cmd-card p-8 text-center space-y-3 text-sm">
-        <p className="text-[var(--accent-coral)] font-semibold">Failed to load 14 Jobs & 144 Buddies data chunk.</p>
+        <p className="text-[var(--accent-coral)] font-semibold">Could not load the Jobs & Buddies guide.</p>
         <button type="button" onClick={() => setAttempt((n) => n + 1)} className="btn-primary min-h-9 rounded-lg px-4 py-2 text-xs font-semibold">
           Retry Load
         </button>
@@ -89,7 +89,7 @@ export function JobsBuddiesView({ checked, spoilerSafe, onToggleItem }: JobsBudd
               All 14 Playable Base Jobs — Lv. 8 Mastery ({jobsDone} / 14 · 231,140 Total JP)
             </h2>
             <p className="text-xs text-[var(--ink-secondary)]">
-              100% included in the base game on Switch & PS4 (0 paid DLC jobs!).
+              All 14 playable jobs are included in the base game on Switch & PS4 (0 paid DLC jobs!). Defeating enemies earns Job Points (JP) to level up each Job.
             </p>
           </div>
           <input
@@ -142,11 +142,12 @@ export function JobsBuddiesView({ checked, spoilerSafe, onToggleItem }: JobsBudd
       <section className="rounded-2xl cmd-card p-5 space-y-4">
         <div>
           <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
-            Key Meta Buddies & 144-Buddy Trophy Tracker ({buddiesDone} / {data.buddies.length})
+            Top Buddies & 144-Buddy Trophy Tracker ({buddiesDone} / {data.buddies.length})
           </h2>
           <p className="text-xs text-[var(--ink-secondary)]">
-            14 Characters (0 BP) + 112 Monsters (26 families) + 18 Extra Bosses = 144 Base Buddies. All 14 DLC Buddy
-            Chocobos (+100% EB) are strictly optional!
+            14 Story Characters (0 Buddy Points) + 112 Monsters (26 families) + 18 Extra Bosses = 144 Base Buddies.
+            Equipment Bonus is how much of your Talon and Saddle stats a Buddy inherits. All 14 optional DLC Buddy
+            Chocobos (13 paid + 1 digital bonus, +100% Equipment Bonus) are completely optional!
           </p>
         </div>
 

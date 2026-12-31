@@ -253,7 +253,7 @@ export function useGuideProgress() {
       } catch {
         if (authSeqRef.current !== authSeq || userRef.current?.uid !== ownerUid) return;
         setSyncStatus('error');
-        setSyncError('Failed to upload resolved cloud state. Local changes remain saved.');
+        setSyncError('Could not save your choice to the cloud right now. Your progress stays saved on this device.');
       }
     },
     [conflict],
@@ -321,7 +321,7 @@ export function useGuideProgress() {
     } catch {
       if (authSeqRef.current !== seq || userRef.current?.uid !== uid) return;
       setSyncStatus('error');
-      setSyncError('Manual cloud sync failed. Your progress remains saved locally.');
+      setSyncError('Could not sync to the cloud right now. Your progress stays saved on this device.');
     }
   }, [conflict]);
 

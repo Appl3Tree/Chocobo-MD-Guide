@@ -130,7 +130,7 @@ export function CommandPalette({ open, onClose, docs, spoilerSafe, onNavigate }:
                 onClose();
               }
             }}
-            placeholder="Search Ch. I–VI, 14 Jobs, Camilla, Reaper, ALL Brand, +99 Forge, 500F, 34 Trophies…"
+            placeholder="Search chapters, Memory Dungeons, jobs, buddies, gear, bosses, or trophies…"
             className="flex-1 rounded-lg px-3 py-2 text-sm cmd-input"
           />
           <button type="button" onClick={onClose} className="btn-secondary min-h-9 rounded-lg px-3 py-2 text-xs font-mono">

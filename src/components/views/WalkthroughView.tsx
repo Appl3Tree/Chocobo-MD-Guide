@@ -31,7 +31,8 @@ export function WalkthroughView({
   onToggleItem,
   onVisitStop,
 }: WalkthroughViewProps) {
-  const [showMemories, setShowMemories] = useState(true);
+  const [memoriesExpanded, setMemoriesExpanded] = useState(false);
+  const showMemories = arcFilter === 'memories' || memoriesExpanded;
 
   useEffect(() => {
     if (!focusTarget) return;
@@ -40,7 +41,7 @@ export function WalkthroughView({
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     const behavior: ScrollBehavior = prefersReduced ? 'auto' : 'smooth';
     if (focusTarget.id.startsWith('mem-')) {
-      setShowMemories(true);
+      setMemoriesExpanded(true);
       window.requestAnimationFrame(() => {
         const el = document.getElementById(`memory-${focusTarget.id}`);
         el?.scrollIntoView({ behavior, block: 'start' });
@@ -72,7 +73,7 @@ export function WalkthroughView({
               Chapters I–VI Walkthrough & Optional Town/Retro Memories
             </h2>
             <p className="text-xs text-[var(--ink-secondary)]">
-              Exact floor counts (Flame 22F, Ancient Ruins 45F, Dark 50F, Chocobo’s Memories 99F, Endless 500F).
+              Step-by-step route from Chapter I to the postgame, plus all optional town and bonus Memory Dungeons.
             </p>
           </div>
           <label className="inline-flex items-center gap-2 min-h-8 py-1 px-2 rounded-lg text-xs font-medium text-[var(--ink-secondary)] cursor-pointer hover:bg-[var(--surface-elevated)]">
@@ -194,7 +195,7 @@ export function WalkthroughView({
                 {stop.pickups.length > 0 && (
                   <div className="rounded-xl bg-[var(--surface-elevated)] p-3.5 space-y-2">
                     <p className="text-[11px] font-mono font-semibold uppercase text-[var(--accent-amber)]">
-                      Key Job Memories, Buddies & Gear Unlocks
+                      Key Unlocks & Rewards
                     </p>
                     <ul className="space-y-1.5 text-xs">
                       {stop.pickups.map((pk) => (
@@ -247,15 +248,17 @@ export function WalkthroughView({
               Zero missables: any incomplete town memory automatically relocates to the Church Mirrors!
             </p>
           </div>
-          <button
-            type="button"
-            aria-expanded={showMemories}
-            aria-controls="cmd-memories-grid"
-            onClick={() => setShowMemories((v) => !v)}
-            className="btn-secondary min-h-9 rounded-lg px-3 py-1.5 text-xs font-semibold"
-          >
-            {showMemories ? 'Collapse Memories' : 'Expand Memory Chains'}
-          </button>
+          {arcFilter !== 'memories' && (
+            <button
+              type="button"
+              aria-expanded={showMemories}
+              aria-controls="cmd-memories-grid"
+              onClick={() => setMemoriesExpanded((v) => !v)}
+              className="btn-secondary min-h-9 rounded-lg px-3 py-1.5 text-xs font-semibold"
+            >
+              {showMemories ? 'Collapse Memories' : 'Expand Memory Chains'}
+            </button>
+          )}
         </div>
 
         {showMemories && (
