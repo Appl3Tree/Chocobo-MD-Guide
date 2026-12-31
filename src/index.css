@@ -1,0 +1,312 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   CHOCOBO'S MYSTERY DUNGEON EVERY BUDDY! — LOSTIME AMBER & MEMORY SKY THEME
+   Dark: Lostime Twilight Espresso, Golden Plumage & Cerulean Memory Glow
+   Light: Sunlit Lostime Parchment, Deep Amber Ochre & Cerulean Bell
+   ============================================================================ */
+
+:root {
+  color-scheme: light;
+  --surface-canvas: #faf7f0;
+  --surface-card: #ffffff;
+  --surface-elevated: #f0ebe0;
+  --surface-topbar: #faf7f0;
+  --surface-hero: radial-gradient(circle at 12% 20%, rgba(180, 83, 9, 0.11), transparent 52%),
+    radial-gradient(circle at 88% 82%, rgba(3, 105, 161, 0.1), transparent 52%),
+    #ffffff;
+
+  --ink-primary: #1a1510;
+  --ink-secondary: #3b3228;
+  --ink-muted: #5c5042;
+
+  --border-subtle: #d6ccba;
+  --border-strong: #64748b;
+
+  --accent-amber: #78350f;
+  --accent-amber-soft: rgba(120, 53, 15, 0.1);
+  --accent-amber-border: rgba(120, 53, 15, 0.44);
+
+  --accent-sky: #075985;
+  --accent-sky-soft: rgba(7, 89, 133, 0.09);
+  --accent-sky-border: #075985;
+
+  --accent-coral: #9f1239;
+  --accent-coral-soft: rgba(159, 18, 57, 0.1);
+  --accent-coral-border: rgba(159, 18, 57, 0.48);
+
+  --accent-meadow: #065f46;
+  --accent-meadow-soft: rgba(6, 95, 70, 0.1);
+  --accent-meadow-border: #065f46;
+
+  --btn-primary-bg: linear-gradient(135deg, #9a3412, #7c2d12);
+  --btn-primary-text: #ffffff;
+  --tab-active-bg: linear-gradient(135deg, #9a3412, #7c2d12);
+  --tab-active-text: #ffffff;
+
+  --svg-node-bg: #f5f0e4;
+  --svg-title: #78350f;
+  --svg-label: #1a1510;
+  --svg-sub: #3b3228;
+}
+
+.dark {
+  color-scheme: dark;
+  --surface-canvas: #12100d;
+  --surface-card: #1c1813;
+  --surface-elevated: #28221a;
+  --surface-topbar: #12100d;
+  --surface-hero: radial-gradient(circle at 14% 20%, rgba(251, 191, 36, 0.13), transparent 52%),
+    radial-gradient(circle at 86% 80%, rgba(56, 189, 248, 0.12), transparent 52%),
+    #1c1813;
+
+  --ink-primary: #f8f5ef;
+  --ink-secondary: #dfd7c8;
+  --ink-muted: #b0a490;
+
+  --border-subtle: #3d3428;
+  --border-strong: #64748b;
+
+  --accent-amber: #fbbf24;
+  --accent-amber-soft: rgba(251, 191, 36, 0.13);
+  --accent-amber-border: rgba(251, 191, 36, 0.44);
+
+  --accent-sky: #38bdf8;
+  --accent-sky-soft: rgba(56, 189, 248, 0.13);
+  --accent-sky-border: rgba(56, 189, 248, 0.42);
+
+  --accent-coral: #fda4af;
+  --accent-coral-soft: rgba(253, 164, 175, 0.14);
+  --accent-coral-border: rgba(253, 164, 175, 0.44);
+
+  --accent-meadow: #34d399;
+  --accent-meadow-soft: rgba(52, 211, 153, 0.13);
+  --accent-meadow-border: #34d399;
+
+  --btn-primary-bg: linear-gradient(135deg, #9a3412, #7c2d12);
+  --btn-primary-text: #ffffff;
+  --tab-active-bg: linear-gradient(135deg, #9a3412, #7c2d12);
+  --tab-active-text: #ffffff;
+
+  --svg-node-bg: #171410;
+  --svg-title: #fbbf24;
+  --svg-label: #f8f5ef;
+  --svg-sub: #dfd7c8;
+}
+
+@layer base {
+  html {
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-amber);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: 'Cinzel', Georgia, serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  .cmd-topbar {
+    background-color: var(--surface-topbar);
+  }
+
+  .cmd-card {
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .cmd-hero {
+    background: var(--surface-hero);
+    border: 1px solid var(--border-strong);
+  }
+
+  .cmd-skip-link {
+    background: #9a3412;
+    color: #ffffff;
+  }
+
+  .cmd-input {
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--border-strong);
+    color: var(--ink-primary);
+  }
+  .cmd-input::placeholder {
+    color: var(--ink-muted);
+  }
+
+  .btn-primary {
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    border: 1px solid var(--accent-amber-border);
+  }
+  .btn-primary:hover {
+    border-color: var(--accent-amber);
+  }
+
+  .btn-secondary {
+    background-color: var(--surface-elevated);
+    color: var(--ink-primary);
+    border: 1px solid var(--border-strong);
+  }
+  .btn-secondary:hover {
+    border-color: var(--accent-amber);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink-secondary);
+    border: 1px solid transparent;
+  }
+  .btn-ghost:hover {
+    background-color: var(--surface-elevated);
+    color: var(--ink-primary);
+  }
+
+  .tab-pill-active {
+    background: var(--tab-active-bg);
+    color: var(--tab-active-text);
+    border: 1px solid var(--accent-amber-border);
+  }
+
+  .cmd-badge-amber {
+    background-color: var(--accent-amber-soft);
+    border: 1px solid var(--accent-amber-border);
+    color: var(--accent-amber);
+  }
+
+  .cmd-badge-sky {
+    background-color: var(--accent-sky-soft);
+    border: 1px solid var(--accent-sky-border);
+    color: var(--accent-sky);
+  }
+
+  .cmd-badge-coral {
+    background-color: var(--accent-coral-soft);
+    border: 1px solid var(--accent-coral-border);
+    color: var(--accent-coral);
+  }
+
+  .cmd-badge-meadow {
+    background-color: var(--accent-meadow-soft);
+    border: 1px solid var(--accent-meadow-border);
+    color: var(--accent-meadow);
+  }
+
+  .cmd-callout-amber {
+    background-color: var(--accent-amber-soft);
+    border: 1px solid var(--accent-amber-border);
+  }
+
+  .cmd-callout-sky {
+    background-color: var(--accent-sky-soft);
+    border: 1px solid var(--accent-sky-border);
+  }
+
+  .cmd-callout-coral {
+    background-color: var(--accent-coral-soft);
+    border: 1px solid var(--accent-coral-border);
+  }
+
+  .cmd-callout-meadow {
+    background-color: var(--accent-meadow-soft);
+    border: 1px solid var(--accent-meadow-border);
+  }
+
+  .cmd-btn-danger-soft {
+    background-color: var(--accent-coral-soft);
+    border: 1px solid var(--accent-coral-border);
+    color: var(--accent-coral);
+  }
+  .cmd-btn-danger-soft:hover {
+    border-color: var(--accent-coral);
+  }
+
+  .cmd-btn-danger-solid {
+    background-color: #9f1239;
+    color: #ffffff;
+    border: 1px solid #be123c;
+  }
+  .cmd-btn-danger-solid:hover {
+    background-color: #be123c;
+  }
+
+  .modal-backdrop {
+    background-color: rgba(10, 8, 6, 0.8);
+    backdrop-filter: blur(4px);
+  }
+
+  .cmd-progress {
+    appearance: none;
+    border-radius: 9999px;
+    overflow: hidden;
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--border-strong);
+  }
+  .cmd-progress::-webkit-progress-bar {
+    background-color: var(--surface-elevated);
+    border-radius: 9999px;
+  }
+  .cmd-progress::-webkit-progress-value {
+    background: linear-gradient(90deg, var(--accent-amber), var(--accent-sky));
+    border-radius: 9999px;
+  }
+  .cmd-progress::-moz-progress-bar {
+    background: linear-gradient(90deg, var(--accent-amber), var(--accent-sky));
+    border-radius: 9999px;
+  }
+
+  .svg-node-bg {
+    fill: var(--svg-node-bg);
+    stroke: var(--border-strong);
+  }
+  .svg-title {
+    fill: var(--svg-title);
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .svg-label {
+    fill: var(--svg-label);
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  .svg-sub {
+    fill: var(--svg-sub);
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  .svg-interactive-node:hover .svg-node-bg,
+  .svg-interactive-node:focus-visible .svg-node-bg {
+    stroke: var(--accent-amber);
+    stroke-width: 2.5;
+  }
+  .svg-interactive-node:focus-visible {
+    outline: none;
+  }
+}

@@ -1,0 +1,93 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owns(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function validCheckedMap(checked) {
+      return checked is map
+        && checked.size() <= 74
+        && checked.values().hasOnly([true])
+        && checked.keys().hasOnly([
+          'wt-01-ch1-sands-gale-cid', 'wt-02-ch2-freja-roche-silo', 'wt-03-ch2-flame-22f',
+          'wt-04-ch3-meja-harry-charlotte', 'wt-05-ch3-water-30f', 'wt-06-ch4-shirma-dancer',
+          'wt-07-ch4-light-40f', 'wt-08-ch5-ancient-ruins-45f', 'wt-09-ch5-amouri-volg-ninja',
+          'wt-10-dark-50f', 'wt-11-all-brand-six-elements', 'wt-12-choco-99f',
+          'wt-13-heroes-and-mystery-50f', 'wt-14-rift-6f', 'wt-15-insatiable-51f', 'wt-16-endless-500f',
+          'mem-01-roche', 'mem-02-flora-meddit', 'mem-03-harry-charlotte', 'mem-04-stella-dardola',
+          'mem-05-roddy-claire', 'mem-06-croma', 'mem-07-maiden-hunter', 'mem-08-whm-inventor-keeper',
+          'mem-09-four-summons', 'mem-10-marris',
+          'job-01-freelancer', 'job-02-knight', 'job-03-whm', 'job-04-blm', 'job-05-thief',
+          'job-06-beastmaster', 'job-07-dragoon', 'job-08-redmage', 'job-09-scholar', 'job-10-dancer',
+          'job-11-drk', 'job-12-machinist', 'job-13-ninja', 'job-14-alpha',
+          'bud-01-camilla', 'bud-02-keeper', 'bud-03-reaper', 'bud-04-herox', 'bud-05-shinryu',
+          'bud-06-omega', 'bud-07-omg', 'bud-08-phoenix-shirma', 'bud-09-144-roster',
+          'gear-01-shinryu-talons', 'gear-02-alpha-talons', 'gear-03-irma-talons', 'gear-04-genji-talons',
+          'gear-05-omega-saddle', 'gear-06-volg-saddle', 'gear-07-ribbon-collar', 'gear-08-map-sp-collars',
+          'tr-01-platinum', 'tr-02-story-ch1-5', 'tr-08-collars', 'tr-09-talons', 'tr-10-saddles',
+          'tr-11-treasure', 'tr-15-thick-thin', 'tr-17-every-buddy', 'tr-18-dungeon-master',
+          'tr-20-500f', 'tr-24-tempering', 'tr-25-branding', 'tr-26-watch-step', 'tr-27-birdinator',
+          'tr-28-superbosses', 'tr-30-lv99', 'tr-22-renaissance'
+        ]);
+    }
+
+    function validPreferences(prefs) {
+      return prefs is map
+        && prefs.keys().hasAll(['theme', 'platformMode', 'guideMode', 'spoilerSafe'])
+        && prefs.keys().hasOnly(['theme', 'platformMode', 'guideMode', 'spoilerSafe'])
+        && prefs.theme in ['dark', 'light']
+        && prefs.platformMode in ['ps4-platinum', 'switch-complete']
+        && prefs.guideMode in ['completionist', 'story']
+        && prefs.spoilerSafe is bool;
+    }
+
+    function validChocoboDoc(data) {
+      return data is map
+        && data.keys().hasAll([
+          'schemaVersion',
+          'guideSlug',
+          'checked',
+          'preferences',
+          'notes',
+          'lastVisitedStopId',
+          'clientUpdatedAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'schemaVersion',
+          'guideSlug',
+          'checked',
+          'preferences',
+          'notes',
+          'lastVisitedStopId',
+          'clientUpdatedAt',
+          'updatedAt'
+        ])
+        && data.schemaVersion is int
+        && data.schemaVersion == 2
+        && data.guideSlug == 'chocobo-md'
+        && validCheckedMap(data.checked)
+        && validPreferences(data.preferences)
+        && data.notes is string
+        && data.notes.toUtf8().size() <= 16384
+        && data.lastVisitedStopId is string
+        && data.lastVisitedStopId.size() <= 64
+        && data.lastVisitedStopId.matches('^$|^[a-z0-9][a-z0-9_-]{0,63}$')
+        && data.clientUpdatedAt is int
+        && data.clientUpdatedAt >= 0
+        && data.clientUpdatedAt <= 8640000000000000
+        && data.updatedAt == request.time;
+    }
+
+    match /users/{userId}/guides/chocobo-md {
+      allow get, delete: if owns(userId);
+      allow create, update: if owns(userId) && validChocoboDoc(request.resource.data);
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
