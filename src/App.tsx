@@ -181,7 +181,8 @@ export default function App() {
         subtitle: `Jump to ${t.tab} checklist`,
         category: t.category.toUpperCase(),
         tab: t.tab,
-        keywords: `${t.id} ${t.category}`,
+        stopId: t.tab === 'jobs-buddies' || t.tab === 'gear-forge' ? t.id : undefined,
+        keywords: `${t.category}`,
       });
     }
     return docs;
@@ -365,6 +366,7 @@ export default function App() {
           <JobsBuddiesView
             checked={state.checked}
             spoilerSafe={state.preferences.spoilerSafe}
+            focusTarget={focusTarget}
             onToggleItem={toggleItem}
           />
         )}
@@ -372,6 +374,7 @@ export default function App() {
           <GearForgeView
             checked={state.checked}
             spoilerSafe={state.preferences.spoilerSafe}
+            focusTarget={focusTarget}
             onToggleItem={toggleItem}
           />
         )}

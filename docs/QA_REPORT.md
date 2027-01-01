@@ -20,3 +20,20 @@
   - Horizontal overflow: `false` across `1440x900`, `768x1024`, `390x844`, and `320x844`.
 - **Visual SVG Inspection:** All 3 custom inline SVGs (`LostimeProgressionSchematic`, `JobsAndBuddyScaleSchematic`, `ForgeAnd500FSchematic`) visually verified in Dark & Light modes — zero text clipping, zero overlap, flush inset accent bars.
 - **Runtime Errors:** **0 console errors · 0 uncaught page errors · 0 failed asset/network requests.**
+
+---
+
+## 3. T2-12 GameFAQs Deepening Pass Verification (Post-Final-Edit)
+- **Automated Checks (All Green):**
+  - `npm run typecheck` (`tsc -b`): **PASS** (`0` errors)
+  - `npm run lint` (`eslint .`): **PASS** (`0` warnings, `0` errors)
+  - `npm test` (`vitest run`): **PASS** — **6 test files, 19/19 tests passed** (including `tests/buddiesCatalog.test.ts` 6/6 and `tests/gearForgeCatalog.test.ts` 7/7)
+  - `npm run audit:data`: **PASS** — `14 chars + 26 families/112 monsters + 18 bosses = 144 base, 14 DLC`; `59 Talons, 53 Saddles, 28 Collars, 33+28 Brands`; `74` canonical trackables aligned 1:1 with `firestore.rules`
+  - `npm run audit:missables`: **PASS** (`0` spoiler leaks)
+  - `npm run audit:search` (pre- & post-build): **PASS** — all `29` search probes present; `jobs-buddies-data` (`54.78 kB` / `12.31 kB` gzip) and `equipment-dungeons-data` (`54.67 kB` / `10.35 kB` gzip) strictly isolated from cold bundle
+  - `npm run build` + `scripts/postbuild.mjs`: **PASS** (`dist/404.html`, 10-directive strict CSP)
+  - `node ff-guides-orchestration/scripts/audit-player-voice.mjs Chocobo-MD-Guide --check`: **PASS** (`0 copy candidates`)
+- **Real Headless Chromium 4-Viewport QA (`1440×900`, `1024×768`, `768×1024`, `390×844` @ `http://127.0.0.1:4191/Chocobo-MD-Guide/`):**
+  - **21/21 viewport/sub-tab checks:** `overflow: 0`, `hits: []` (`0` raw `[[SPOILER:` tokens and `0` unredacted secret leaks in visible text or `[aria-label]`) across Hub, Jobs & Buddies (all 3 sub-tabs including all 26 Monster Families expanded), Forge & Gear (all 3 sub-tabs including 59 Talons / 53 Saddles / 28 Collars / 61 Brands), and Walkthrough inline drawers.
+  - **Interactive Verification:** Family search (`Mini Cactuar`) + `"Hide Monsters ▲"` collapse toggle confirmed; Walkthrough inline `"Dungeon Buddies & Key Gear Drops"` drawers verified on Stops 3 (`Mini Cactuar`), 5 (`Mini Cactuar` + `Bejeweled Collar`), 12 (excludes `Dungeon Hero X`), 13 (excludes `Alpha Talons` & `OMG`), and 16 (all 13 Endless bosses + `Thunder Talons`/`Thunder Saddle`); Command Palette lazy search & deep-link (`No-Trap Collar` -> `#col-14`) verified; canonical `wt-01` checkbox persistence across `page.reload()` verified; Dark & Light themes visually inspected at Desktop (`1440×900`) and Mobile (`390×844`).
+  - **Runtime Errors:** **0 console errors · 0 page errors · 0 failed requests.**

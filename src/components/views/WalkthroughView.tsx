@@ -1,5 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import type { ArcId, GuideMode } from '../../types/guide';
+import type {
+  ArcId,
+  CollarCatalogEntry,
+  ExtraBossBuddyEntry,
+  GuideMode,
+  MonsterBuddyMember,
+  SaddleCatalogEntry,
+  TalonCatalogEntry,
+} from '../../types/guide';
 import { ARC_META } from '../../data/guideMeta';
 import { OPTIONAL_MEMORIES_DATA, WALKTHROUGH_STOPS } from '../../data/walkthroughData';
 import { SpoilerText } from '../ui/SpoilerText';
@@ -18,6 +26,33 @@ interface WalkthroughViewProps {
   onVisitStop: (stopId: string) => void;
 }
 
+const STOP_DUNGEON_PATTERNS: Record<string, string[]> = {
+  'wt-01-ch1-sands-gale-cid': ['Tower in the Sands', 'Mayor Gale', 'Cid’s Memories'],
+  'wt-02-ch2-freja-roche-silo': ['Freja’s Memories', 'Flora’s Memories', 'A Maiden’s Memories', 'A Treasure Hunter’s Memories'],
+  'wt-03-ch2-flame-22f': ['Guardian of the Flame'],
+  'wt-04-ch3-meja-harry-charlotte': ['Meja’s Memories', 'Another White Mage', 'The Keeper’s Memories'],
+  'wt-05-ch3-water-30f': ['Guardian of the Water'],
+  'wt-06-ch4-shirma-dancer': ['Shirma’s Memories'],
+  'wt-07-ch4-light-40f': ['Guardian of the Light'],
+  'wt-08-ch5-ancient-ruins-45f': ['Ancient Ruins'],
+  'wt-09-ch5-amouri-volg-ninja': ['Amouri’s Memories', 'Volg’s Memories'],
+  'wt-10-dark-50f': ['Guardian of the Dark'],
+  'wt-11-all-brand-six-elements': ['Six Elements', 'Pain for Gain'],
+  'wt-12-choco-99f': ['Chocobo’s Memories', 'Flames of Rebirth', 'Lord of the Sea', 'Divine Judgment', 'The Great Dragon King'],
+  'wt-13-heroes-and-mystery-50f': ['Dungeon of Heroes', 'Mystery Dungeon'],
+  'wt-14-rift-6f': ['Interdimensional Rift'],
+  'wt-15-insatiable-51f': ['Insatiable Hunger 50F', 'Insatiable Hunger (50F', 'first-time story'],
+  'wt-16-endless-500f': ['Insatiable Hunger Endless', 'Insatiable Hunger (Endless', 'Insatiable Hunger (Infinite', 'Endless 1F+', '& Endless'],
+};
+
+interface InlineDungeonCatalog {
+  monsters: (MonsterBuddyMember & { familyName: string })[];
+  bosses: ExtraBossBuddyEntry[];
+  talons: TalonCatalogEntry[];
+  saddles: SaddleCatalogEntry[];
+  collars: CollarCatalogEntry[];
+}
+
 export function WalkthroughView({
   checked,
   guideMode,
@@ -32,8 +67,38 @@ export function WalkthroughView({
   onVisitStop,
 }: WalkthroughViewProps) {
   const [memoriesExpanded, setMemoriesExpanded] = useState(false);
+  const [expandedStopDrawers, setExpandedStopDrawers] = useState<Record<string, boolean>>({});
+  const [inlineCatalog, setInlineCatalog] = useState<InlineDungeonCatalog | null>(null);
+  const [loadingInline, setLoadingInline] = useState(false);
+  const [inlineErr, setInlineErr] = useState(false);
   const showMemories = arcFilter === 'memories' || memoriesExpanded;
   const handledFocusSeqRef = useRef<number | null>(null);
+
+  const ensureInlineLoaded = async () => {
+    if (inlineCatalog || loadingInline) return;
+    setLoadingInline(true);
+    setInlineErr(false);
+    try {
+      const [jbMod, eqMod] = await Promise.all([
+        import('../../data/jobsBuddiesData'),
+        import('../../data/equipmentDungeonsData'),
+      ]);
+      const monsters = jbMod.MONSTER_FAMILIES_DATA.flatMap((f) =>
+        f.members.map((m) => ({ ...m, familyName: f.familyName })),
+      );
+      setInlineCatalog({
+        monsters,
+        bosses: jbMod.EXTRA_BOSS_BUDDIES_DATA,
+        talons: eqMod.TALONS_CATALOG_DATA,
+        saddles: eqMod.SADDLES_CATALOG_DATA,
+        collars: eqMod.COLLARS_CATALOG_DATA,
+      });
+    } catch {
+      setInlineErr(true);
+    } finally {
+      setLoadingInline(false);
+    }
+  };
 
   useEffect(() => {
     if (!focusTarget || handledFocusSeqRef.current === focusTarget.seq) return;
@@ -232,6 +297,154 @@ export function WalkthroughView({
                     </ul>
                   </div>
                 )}
+
+                {STOP_DUNGEON_PATTERNS[stop.id] && (() => {
+                  const isOpen = Boolean(expandedStopDrawers[stop.id]);
+                  const patterns = STOP_DUNGEON_PATTERNS[stop.id];
+                  const matchesStop = (txt: string) => {
+                    const cleaned = txt
+                      .toLowerCase()
+                      .replace(/(?:not dropped in|after clearing)\s+[^);.]+/g, '');
+                    return patterns.some((p) => cleaned.includes(p.toLowerCase()));
+                  };
+                  const stopMonsters = inlineCatalog ? inlineCatalog.monsters.filter((m) => matchesStop(m.locations)) : [];
+                  const stopBosses = inlineCatalog ? inlineCatalog.bosses.filter((b) => matchesStop(b.locations)) : [];
+                  const stopTalons = inlineCatalog ? inlineCatalog.talons.filter((t) => matchesStop(t.sources)) : [];
+                  const stopSaddles = inlineCatalog ? inlineCatalog.saddles.filter((s) => matchesStop(s.sources)) : [];
+                  const stopCollars = inlineCatalog ? inlineCatalog.collars.filter((c) => matchesStop(c.sources)) : [];
+                  const panelId = `stop-inline-ref-${stop.id}`;
+                  return (
+                    <div className="space-y-2">
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        aria-controls={isOpen ? panelId : undefined}
+                        onClick={() => {
+                          void ensureInlineLoaded();
+                          setExpandedStopDrawers((prev) => ({ ...prev, [stop.id]: !prev[stop.id] }));
+                        }}
+                        className={`min-h-8 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                          isOpen ? 'cmd-badge-sky' : 'btn-secondary'
+                        }`}
+                      >
+                        Dungeon Buddies &amp; Key Gear Drops {isOpen ? '▲' : '▼'}
+                      </button>
+
+                      {isOpen && (
+                        <div
+                          id={panelId}
+                          className="rounded-xl border border-[var(--border-strong)] bg-[var(--surface-elevated)] p-3.5 text-xs space-y-3"
+                        >
+                          {!inlineCatalog ? (
+                            inlineErr ? (
+                              <button
+                                type="button"
+                                onClick={() => void ensureInlineLoaded()}
+                                className="text-left font-semibold text-[var(--accent-coral)] underline"
+                              >
+                                Could not load dungeon Buddy &amp; gear drops. Click to retry.
+                              </button>
+                            ) : (
+                              <p className="text-[var(--ink-muted)]">
+                                {loadingInline ? 'Loading dungeon Buddies, Talons, Saddles & Collars…' : 'Loading…'}
+                              </p>
+                            )
+                          ) : (
+                            <>
+                              {(stopBosses.length > 0 || stopMonsters.length > 0) && (
+                                <div className="space-y-1.5">
+                                  <p className="font-mono text-[11px] font-semibold uppercase text-[var(--accent-sky)]">
+                                    Recruitable Buddies ({stopBosses.length} Bosses · {stopMonsters.length} Monsters)
+                                  </p>
+                                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                                    {stopBosses.map((b) => (
+                                      <div
+                                        key={`${stop.id}-${b.id}`}
+                                        className="rounded-lg bg-[var(--surface-card)] px-2.5 py-1.5 border border-[var(--border-subtle)]"
+                                      >
+                                        <span className="font-semibold text-[var(--accent-amber)]">
+                                          <SpoilerText text={b.name} spoilerSafe={spoilerSafe} />
+                                        </span>{' '}
+                                        <span className="font-mono text-[10px] text-[var(--ink-muted)]">
+                                          ({b.bpCost})
+                                        </span>
+                                        <p className="text-[11px] text-[var(--ink-secondary)]">
+                                          <SpoilerText text={b.ability} spoilerSafe={spoilerSafe} />
+                                        </p>
+                                      </div>
+                                    ))}
+                                    {stopMonsters.map((m) => (
+                                      <div
+                                        key={`${stop.id}-${m.id}`}
+                                        className="rounded-lg bg-[var(--surface-card)] px-2.5 py-1.5 border border-[var(--border-subtle)]"
+                                      >
+                                        <span className="font-semibold text-[var(--ink-primary)]">
+                                          <SpoilerText text={m.name} spoilerSafe={spoilerSafe} />
+                                        </span>{' '}
+                                        <span className="font-mono text-[10px] text-[var(--ink-muted)]">
+                                          ({m.familyName})
+                                        </span>
+                                        <p className="text-[11px] text-[var(--ink-secondary)]">
+                                          <SpoilerText text={m.locations} spoilerSafe={spoilerSafe} />
+                                        </p>
+                                        {m.trickyNote && (
+                                          <p className="text-[11px] font-medium text-[var(--accent-coral)]">
+                                            <SpoilerText text={m.trickyNote} spoilerSafe={spoilerSafe} />
+                                          </p>
+                                        )}
+                                      </div>
+                                    ))}
+                                  </div>
+                                </div>
+                              )}
+
+                              {(stopTalons.length > 0 || stopSaddles.length > 0 || stopCollars.length > 0) && (
+                                <div className="space-y-1.5">
+                                  <p className="font-mono text-[11px] font-semibold uppercase text-[var(--accent-meadow)]">
+                                    Appraisable Gear Found Here ({stopTalons.length} Talons · {stopSaddles.length} Saddles · {stopCollars.length} Collars)
+                                  </p>
+                                  {stopTalons.length > 0 && (
+                                    <p className="text-[var(--ink-secondary)] leading-relaxed">
+                                      <strong className="text-[var(--ink-primary)]">Talons:</strong>{' '}
+                                      {stopTalons.map((t, i) => (
+                                        <span key={t.id}>
+                                          {i > 0 ? ', ' : ''}
+                                          <SpoilerText text={t.name} spoilerSafe={spoilerSafe} />
+                                        </span>
+                                      ))}
+                                    </p>
+                                  )}
+                                  {stopSaddles.length > 0 && (
+                                    <p className="text-[var(--ink-secondary)] leading-relaxed">
+                                      <strong className="text-[var(--ink-primary)]">Saddles:</strong>{' '}
+                                      {stopSaddles.map((s, i) => (
+                                        <span key={s.id}>
+                                          {i > 0 ? ', ' : ''}
+                                          <SpoilerText text={s.name} spoilerSafe={spoilerSafe} />
+                                        </span>
+                                      ))}
+                                    </p>
+                                  )}
+                                  {stopCollars.length > 0 && (
+                                    <p className="text-[var(--ink-secondary)] leading-relaxed">
+                                      <strong className="text-[var(--ink-primary)]">Collars:</strong>{' '}
+                                      {stopCollars.map((c, i) => (
+                                        <span key={c.id}>
+                                          {i > 0 ? ', ' : ''}
+                                          {c.name}
+                                        </span>
+                                      ))}
+                                    </p>
+                                  )}
+                                </div>
+                              )}
+                            </>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })()}
               </article>
             );
           })}

@@ -153,20 +153,20 @@ export function HubView({
       <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         {(
           [
-            ['walkthrough', 'Ch. I–VI Stops', 'walkthrough'],
-            ['memory', 'Memory Chains', 'walkthrough'],
-            ['job', '14 Base Jobs', 'jobs-buddies'],
-            ['buddy', '144 Buddies', 'jobs-buddies'],
-            ['gear', '+99 Gear/Forge', 'gear-forge'],
-            ['trophy', 'Trophy Groups', 'trophies'],
+            ['walkthrough', 'Ch. I–VI Stops', 'walkthrough', undefined],
+            ['memory', 'Memory Chains', 'walkthrough', 'mem-01-roche'],
+            ['job', '14 Base Jobs', 'jobs-buddies', undefined],
+            ['buddy', '144 Buddies', 'jobs-buddies', 'families'],
+            ['gear', '+99 Gear/Forge', 'gear-forge', undefined],
+            ['trophy', 'Trophy Groups', 'trophies', undefined],
           ] as const
-        ).map(([cat, label, tab]) => {
+        ).map(([cat, label, tab, targetId]) => {
           const stat = progress.byCategory[cat];
           return (
             <button
               key={cat}
               type="button"
-              onClick={() => onNavigateTab(tab)}
+              onClick={() => onNavigateTab(tab, targetId)}
               className="min-w-0 rounded-xl cmd-card p-3.5 text-left hover:border-[var(--accent-amber)] transition-all space-y-1"
             >
               <p className="text-[11px] font-mono uppercase text-[var(--ink-muted)]">{label}</p>

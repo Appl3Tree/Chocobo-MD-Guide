@@ -107,6 +107,55 @@ export interface KeyBuddyEntry {
   recruitment: string;
 }
 
+export interface CharacterBuddyEntry {
+  id: string;
+  number: number;
+  name: string;
+  unlock: string;
+  ability: string;
+  spCost: string;
+  equipBonus: string;
+  role: string;
+}
+
+export interface MonsterBuddyMember {
+  id: string;
+  number: number;
+  name: string;
+  ability: string;
+  spCost: string;
+  equipBonus: string;
+  locations: string;
+  trickyNote?: string;
+}
+
+export interface MonsterFamilyEntry {
+  id: string;
+  number: number;
+  familyName: string;
+  members: MonsterBuddyMember[];
+}
+
+export interface ExtraBossBuddyEntry {
+  id: string;
+  number: number;
+  name: string;
+  bpCost: string;
+  ability: string;
+  spCost: string;
+  equipBonus: string;
+  locations: string;
+}
+
+export interface DlcBuddyEntry {
+  id: string;
+  number: number;
+  name: string;
+  ability: string;
+  spCost: string;
+  sourceNote: string;
+}
+
 export interface GearEntry {
   id: string;
   name: string;
@@ -114,6 +163,50 @@ export interface GearEntry {
   baseAndMaxHone: string;
   innateAndSlots: string;
   whereToFind: string;
+}
+
+export interface TalonCatalogEntry {
+  id: string;
+  number: number;
+  name: string;
+  baseAtk: number;
+  honeCap: number;
+  overhoneCap: number;
+  maxSlots: number;
+  innateBrand: string;
+  innateRustproof: boolean;
+  sources: string;
+}
+
+export interface SaddleCatalogEntry {
+  id: string;
+  number: number;
+  name: string;
+  baseDef: number;
+  honeCap: number;
+  overhoneCap: number;
+  maxSlots: number;
+  innateBrand: string;
+  innateRustproof: boolean;
+  sources: string;
+}
+
+export interface CollarCatalogEntry {
+  id: string;
+  number: number;
+  name: string;
+  effect: string;
+  sources: string;
+  warningNote?: string;
+}
+
+export interface BrandEntry {
+  id: string;
+  name: string;
+  category: string;
+  effect: string;
+  sourceGear: string;
+  fusable: boolean;
 }
 
 export interface SuperbossEntry {

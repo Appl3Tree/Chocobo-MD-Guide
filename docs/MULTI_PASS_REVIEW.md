@@ -16,3 +16,16 @@ Two independent specialist reviewers audited `Chocobo-MD-Guide`:
 | Pass 6 (A11y) | **High / Medium** | `CommandPalette` combobox missing `aria-label` & dangling `aria-controls` on empty results; Auth error focus restore & `role="alert"`/`role="status"`; `HubView` `320px` scrollbar width; `prefers-reduced-motion` | Added combobox `aria-label` and conditional `aria-expanded`/`aria-controls`; added `role="alert"`/`role="status"` and error focus restore in `AuthSyncModal`; switched `HubView` stat card to `w-full sm:w-auto sm:min-w-[240px]`; honored `prefers-reduced-motion: reduce` in CSS and smooth-scroll jumps. |
 
 **Final Verdict:** **0 Critical · 0 High · 0 Medium unresolved findings.**
+
+---
+
+## T2-12 Deepening Pass — Independent Multi-Pass Review & Remediation (`CMDT212Reviewer` + `CMDT212SecReviewer`)
+
+| Pass | Severity | Issue | Remediation & Verification |
+| --- | --- | --- | --- |
+| Pass 3 & Pass 4 (Spoiler Safety / Security) | **Critical / Medium** | `GearForgeView.tsx` rendered `c.warningNote` (`col-14` with `Alpha`) and `b.effect` (`tbr-07` with `Shinryu` & `The Destroyer`) as plain JSX without `<SpoilerText>`, exposing raw `[[SPOILER:...]]` tokens while `spoilerSafe: true`. | Wrapped `c.effect`, `c.warningNote`, and Talon/Saddle Brand `b.effect` in `<SpoilerText>` (`GearForgeView.tsx:497-595`); verified `0` leaks across all 21 Chromium viewport/sub-tab sweeps. |
+| Pass 1 (Walkthrough Inline Drawer) | **High (×2)** | `STOP_DUNGEON_PATTERNS['wt-16-endless-500f']` missed `'Insatiable Hunger Endless'` & `'& Endless'` (hiding 13 Endless bosses + `Thunder Talons`/`Saddle`); `matchesStop` false-matched `'not dropped in Mystery Dungeon'` and `'after clearing ...'` clauses (`Alpha Talons`/`OMG` on Stop 13, `Dungeon Hero X` on Stop 12). | Expanded Stop 16 patterns and stripped `(?:not dropped in|after clearing)` clauses in `WalkthroughView.tsx:45,304-309`; verified all 7 Stop 3/5/12/13/16 assertions `true` in live Chromium. |
+| Pass 1 & Pass 2 (Catalog Search & UX) | **Medium (×2)** | Abbreviated dungeon names on `Mini Cactuar` (`mb-109`) and `Bejeweled Collar` (`col-28`) missed Stops 3–8 & 10; `JobsBuddiesView` family collapse button was overridden by `Boolean(q) \|\| selectedFamilyId !== 'all'`. | Spelled out full dungeon names in `jobsBuddiesData.ts:1336` & `equipmentDungeonsData.ts:1598`; switched to `expandedFamilies[fam.id] ?? defaultFamilyOpen` with filter-change reset in `JobsBuddiesView.tsx:203-212,442`; verified collapse-while-searching in Chromium. |
+| Pass 2 & Pass 6 (Consistency & A11y) | **Low** | Unmounted panel `aria-controls` on collapsed cards (`JobsBuddiesView.tsx`, `WalkthroughView.tsx`); Wii `"Tri-Attack"` phrasing in `FORGE_AND_BRAND_RULES[2]`. | Guarded `aria-controls={isOpen ? ... : undefined}` and updated `FORGE_AND_BRAND_RULES[2]` to official Switch/PS4 `"Trident (3-Way, from Trident Talons)"`. |
+
+**T2-12 Final Verdict:** **0 Critical · 0 High · 0 Medium · 0 Low unresolved findings.**

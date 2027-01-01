@@ -31,6 +31,15 @@ const probes = [
   'abandoned train',
   'blessed rosary',
   'watch your step',
+  'mini cactuar',
+  'mist dragon',
+  'green slime',
+  'no-stun saddle',
+  'no-stun collar',
+  'trident talons',
+  'appraiser’s collar',
+  'holy saddle',
+  'gemsteel talons',
 ];
 
 const missing = probes.filter((p) => !corpus.includes(p));

@@ -73,3 +73,22 @@ These figures and unlocks are estimates or differ between Switch/PS4 *Every Budd
 | **Endless `499F` Bookmark Reload Loot RNG Formula** | Switch & PS4 (*Every Buddy!*), Normal Mode Bookmark retries before `499F` (`wt-16-endless-500f`, `sb-04-omega`, `bud-06-omega`) | `gamelink.site` confirms Bookmark reloading works for `499F` farming, while a GameFAQs player report (`#77602610`, p. 2 #18) observed repeated identical loot when replaying identical finishing turns. The exact PRNG advancement formula is unverified; the guide frames varying the turn count or finishing move strictly as a retry tactic, not a guaranteed roll. |
 | **Per-Family Monster Buddy Point (BP) Rank Thresholds** | Switch & PS4 (*Every Buddy!*), 26 monster families / 112 normal monsters (`jobsBuddiesData.ts`) | `lankelink #76981` explicitly omits per-rank BP thresholds for normal monster families, and not every extra/endless dungeon has a published BP drop table. The UI therefore lists only verified Extra Boss/Reaper BP totals (`1`, `5`, `10 BP`) and `1–2 BP/kill` ranges without fabricating normal-family rank thresholds. |
 | **Chapter Cutoff Windows for Marris's Upgraded Fishing Lures** | Switch & PS4 (*Every Buddy!*), Fishing & Blaroo Storage expansion (`wt-02-ch2-freja-roche-silo`, `mem-10-marris`) | Community guides note that skipping early Fishing lures can restrict maximum Blaroo Storage expansion (never blocking any trophy or Platinum), but exact chapter cutoffs per lure tier are not extracted across two independent sources. The guide gives the safe fallback: clear *Marris's Memories* in Chapter II, get the lure from Stella immediately, and check in with Marris each chapter. |
+
+---
+
+## T2-12 GameFAQs Deepening Pass — Complete 144-Buddy & 140-Gear/61-Brand Catalogs (Switch/PS4 Only)
+
+- **Primary Sources Cross-Checked:**
+  - `lankelink` GameFAQs Guide `#76981` (*Chocobo's Mystery Dungeon EVERY BUDDY! — Complete Switch/PS4 Walkthrough & Databases*, `https://gamefaqs.gamespot.com/switch/248077-chocobos-mystery-dungeon-every-buddy/faqs/76981`)
+  - `FatRatKnight` GameFAQs Guides `#78614` (Jobs & Builds) & `#78544` (Challenge Dungeons & Boss Mechanics)
+  - `SharkSnack` Switch/PS4 *Every Buddy!* Extraction Reference & Final Fantasy Wiki (`finalfantasy.fandom.com/wiki/Chocobo's_Mystery_Dungeon_Every_Buddy!`)
+  - `gamelink.site` JP Switch/PS4 *Every Buddy!* Buddy, Talons, Saddles, Collars & Brand Tables
+- **Complete Verified Catalogs Added (Zero Wii-Only Exclusions):**
+  - **144 Base Buddies (`src/data/jobsBuddiesData.ts`):** `14` Characters (`CHARACTER_BUDDIES_DATA`) + `26` Monster Families / `112` Monsters (`MONSTER_FAMILIES_DATA`: 18×4, 4×8, 1×5, 3×1) + `18` Extra Bosses (`EXTRA_BOSS_BUDDIES_DATA`) + `14` Optional Paid DLC Buddies (`DLC_BUDDIES_DATA`, explicitly excluded from the 144 base tally and *Buddy Collector*).
+  - **140 Obtainable Equipment Pieces & 61 Brands (`src/data/equipmentDungeonsData.ts`):** `59` Talons (`TALONS_CATALOG_DATA`), `53` Saddles (`SADDLES_CATALOG_DATA`), `28` Collars (`COLLARS_CATALOG_DATA`), `33` Talon Brands (`TALON_BRANDS_DATA` — 32 fusable + `Absolute`, NO Drain Brand), and `28` Saddle Brands (`SADDLE_BRANDS_DATA` — 27 fusable + `Absolute`).
+  - **Key Switch/PS4 vs. Wii Discrepancies Resolved & Enforced:**
+    - Official Switch/PS4 Brand name `Trident` (`Trident Talons`) used consistently instead of Wii `Tri-Attack`.
+    - `Holy Saddle` verified `50` DEF (not Wii values); `Water Talons` verified `innateRustproof: false`; `Omega Saddle` verified drop Brands (`Light` + `Rustproof`) with built-in Rustproof persisting while erasing `Light` removes Light resistance.
+    - `+99` cap strictly verified for only `3` pieces (`Shinryu’s Talons`, `Alpha Talons`, `Omega Saddle`); `Irma’s` and `Volg’s` cap at `+90/+95`.
+    - `Ribbon Collar` verified blocking 9 statuses (excluding Stun); `No-Trap Collar` verified triggering *Watch Your Step!* fail quirk; `Mini Cactuar` Duel-Trap-only floors spelled out with full dungeon names (`Guardian of the Flame/Water/Light/Dark`).
+  - **Backwards Compatibility:** All `74` canonical trackable IDs in `src/data/trackables.ts` and `firestore.rules` remain 100% untouched.
